@@ -123,7 +123,7 @@ ul.tight{margin:6px 0 0;padding-left:1.2em}ul.tight li{margin:6px 0;font-size:15
 <div class="dim-card"><span class="qc">7 题 · 展现力</span><h3>✨ 展现力</h3><p>第一印象、形象状态、表达好感的方式——别人能不能在最开始，就接收到真实又好看的你。</p></div>
 <div class="dim-card"><span class="qc">7 题 · 相处力</span><h3>💬 相处力</h3><p>沟通、情绪、边界和松弛感——见面之后，相处舒不舒服，决定了有没有第二次、第三次。</p></div>
 <div class="dim-card"><span class="qc">6 题 · 选择力</span><h3>🎯 选择力</h3><p>择偶标准、筛选眼光和止损能力——你是在选适合你的人，还是在被条件、感觉和催促推着走。</p></div>
-<div class="dim-card"><span class="qc">报告 · 你会拿到</span><h3>📋 完整报告包含</h3><p>定位指数（0–100）、三维得分与逐维诊断、你的进阶定位类型、最适合你的人、针对最弱维度的 7 天调整清单和 30 天目标，外加可下载报告。</p></div>
+<div class="dim-card"><span class="qc">报告 · 你会拿到</span><h3>📋 完整报告包含</h3><p>定位指数（0–100）、三维得分与逐维诊断、你的进阶定位类型、最适合你的人、针对最弱维度的 7 天调整清单和 30 天目标，外加可下载报告、可复制分享文案和一键生成的分享图片。</p></div>
 </div>
 </section>
 
@@ -139,6 +139,7 @@ ul.tight{margin:6px 0 0;padding-left:1.2em}ul.tight li{margin:6px 0;font-size:15
 <tr><td>择偶标准合不合理诊断</td><td class="c no">—</td><td class="c yes">✓</td></tr>
 <tr><td>最弱维度 7 天调整清单 + 30 天目标</td><td class="c no">—</td><td class="c yes">✓</td></tr>
 <tr><td>可下载完整报告</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+<tr><td>分享结果图片</td><td class="c no">—</td><td class="c yes">✓</td></tr>
 </table>
 </div>
 </section>
@@ -218,13 +219,22 @@ ul.tight{margin:6px 0 0;padding-left:1.2em}ul.tight li{margin:6px 0;font-size:15
 
 <div class="card">
 <strong>📋 复制结果，发小红书 / 发给朋友猜</strong>
-<p style="color:var(--muted);font-size:14px;margin:6px 0 12px">文案已经帮你写好了，复制就能发。也可以截图上面的结果卡一起发。</p>
+<p style="color:var(--muted);font-size:14px;margin:6px 0 12px">文案已经帮你写好了，复制就能发。下面还能一键生成分享图片，配上图片发笔记效果更好。</p>
 <div class="copy-box" id="share-text"></div>
 <div class="btn-row">
 <button class="btn btn-primary" id="btn-dl" type="button">下载完整报告</button>
+<button class="btn" id="btn-share-img" type="button">生成分享图</button>
 <button class="btn" id="btn-copy-share" type="button">复制结果文案</button>
 <button class="btn" id="btn-copy-xhs" type="button">复制小红书文案</button>
 <button class="btn" id="btn-retake" type="button">重新测一次</button>
+</div>
+<div id="shareCardWrap" class="hidden" style="margin-top:16px; text-align:center;">
+<img id="shareCardImg" alt="分享结果图" style="max-width:100%; border-radius:12px;" />
+<div class="btn-row" style="margin-top:12px;">
+<a class="btn btn-primary" id="shareCardDl" href="#" download="分享图.png">保存图片</a>
+<button class="btn" id="shareCardClose" type="button">收起</button>
+</div>
+<p style="color:var(--muted); font-size:14px; margin:10px 0 0;">手机上也可以长按图片保存，发小红书时配上复制的文案效果更好。</p>
 </div>
 </div>
 <p class="footer">本测试仅供娱乐和自我参考，不构成婚恋建议，更不代表任何人的价值高低。<br>遇到让你不舒服、消耗你的关系，及时抽身永远比“定位”更重要。付款后没收到测试链接，请凭订单在小红书订单页联系店主补发。</p>
@@ -503,6 +513,81 @@ function finish(){
 $("btn-copy-share").addEventListener("click", function(){ copyText(elResult.dataset.share||"", "结果文案已复制 ✓"); });
 $("btn-copy-xhs").addEventListener("click", function(){ if(!lastResult) return; var r=lastResult; var txt="标题：相亲市场定位测试进阶版｜我的定位指数 "+r.total+" 分，我是"+r.type.name+"\n\n正文：\n免费版测出大类型还不够，进阶版 20 道题把展现力、相处力、选择力全拆开算了一遍。\n我的成绩：展现 "+r.show+"｜相处 "+r.comfort+"｜选择 "+r.choice+"，定位指数 "+r.total+" 分。\n"+r.type.one+"\n最扎心的是报告点出的最弱那一项，居然全中……还给了 7 天调整清单，准备照着改一遍。\n姐妹们评论区报一下你们的指数，看看哪一型最多👇\n\n#相亲 #相亲市场定位测试 #脱单 #婚恋 #自我探索"; copyText(txt, "小红书文案已复制 ✓"); });
 $("btn-dl").addEventListener("click", function(){ if(!lastResult) return; var r=lastResult; var plan=PLANS[r.weakDim]; var lines=["相亲市场定位测试 · 进阶版 —— 完整报告","================================","定位指数："+r.total+" / 100","进阶定位类型："+r.type.name,r.type.one,"","三维得分","--------","展现力："+r.show+" 分 —— "+DIM_VERDICT.show[levelOf(r.show)],"相处力："+r.comfort+" 分 —— "+DIM_VERDICT.comfort[levelOf(r.comfort)],"选择力："+r.choice+" 分 —— "+DIM_VERDICT.choice[levelOf(r.choice)],"","你最吃香的地方","--------",$("r-strength").textContent,"","最容易挡桃花 / 吃亏的地方","--------",$("r-blind").textContent,"","什么样的人更适合你","--------",r.type.match,"","针对最弱维度（"+DIMS[r.weakDim].name+"）· 7 天调整清单","--------"]; plan.items.forEach(function(it){ lines.push("· "+it); }); lines.push("","30 天目标","--------",plan.goal,"","—— 本报告为娱乐性质的自我探索工具，不构成婚恋建议，不代表任何人的价值高低。"); var blob=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}); var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="相亲定位报告-"+r.total+"分.txt"; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); },400); toast("报告已下载"); });
+/* share card */
+function roundRectPath(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+function wrapLines(c,text,maxW){ var lines=[],line=""; for(var i=0;i<text.length;i++){ var t=line+text[i]; if(c.measureText(t).width>maxW && line){ lines.push(line); line=text[i]; } else line=t; } if(line) lines.push(line); return lines; }
+function makeShareCard(r){
+  var W=1080,H=1350;
+  var cv=document.createElement("canvas"); cv.width=W; cv.height=H;
+  var c=cv.getContext("2d");
+  var FONT='"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif';
+  var g=c.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,"#262129"); g.addColorStop(1,"#17171b");
+  c.fillStyle=g; c.fillRect(0,0,W,H);
+  c.fillStyle="rgba(255,122,149,0.10)";
+  c.beginPath(); c.arc(985,110,190,0,Math.PI*2); c.fill();
+  c.beginPath(); c.arc(95,1230,160,0,Math.PI*2); c.fill();
+  c.fillStyle="rgba(78,211,179,0.08)";
+  c.beginPath(); c.arc(70,170,120,0,Math.PI*2); c.fill();
+  c.beginPath(); c.arc(1010,1180,130,0,Math.PI*2); c.fill();
+  c.textAlign="center"; c.textBaseline="middle";
+  c.font="700 34px "+FONT;
+  var tag="相亲市场定位测试 · 进阶版";
+  var tw=c.measureText(tag).width+56;
+  c.fillStyle="#2d2a31"; roundRectPath(c,(W-tw)/2,72,tw,62,31); c.fill();
+  c.strokeStyle="#ff7a95"; c.lineWidth=2; c.stroke();
+  c.fillStyle="#ff7a95"; c.fillText(tag,W/2,104);
+  c.fillStyle="#4ed3b3"; c.font="700 36px "+FONT;
+  c.fillText("我 的 定 位 指 数",W/2,208);
+  c.font="900 230px "+FONT;
+  var numW=c.measureText(String(r.total)).width;
+  c.fillStyle="#ff7a95";
+  c.fillText(String(r.total),W/2,384);
+  c.textAlign="left"; c.fillStyle="#bdb4bc"; c.font="700 44px "+FONT;
+  c.fillText("/ 100",W/2+numW/2+18,472);
+  c.textAlign="center";
+  c.fillStyle="#f6f2f4"; c.font="900 92px "+FONT;
+  c.fillText(r.type.name,W/2,592);
+  c.fillStyle="#bdb4bc"; c.font="400 40px "+FONT;
+  var lines=wrapLines(c,r.type.one,880);
+  lines.forEach(function(l,i){ c.fillText(l,W/2,670+i*58); });
+  var divY=670+lines.length*58+28;
+  c.strokeStyle="#3d3740"; c.lineWidth=2;
+  c.beginPath(); c.moveTo(120,divY); c.lineTo(960,divY); c.stroke();
+  var dims=[
+    {name:"展现力",score:r.show,color:"#ff7a95"},
+    {name:"相处力",score:r.comfort,color:"#4ed3b3"},
+    {name:"选择力",score:r.choice,color:"#7ab8f5"}
+  ];
+  var y=divY+58;
+  dims.forEach(function(d){
+    c.textAlign="left"; c.fillStyle="#f6f2f4"; c.font="700 44px "+FONT;
+    c.fillText(d.name,120,y);
+    c.textAlign="right";
+    c.fillText(d.score+" 分",960,y);
+    var barY=y+32;
+    c.fillStyle="#2d2a31"; roundRectPath(c,120,barY,840,24,12); c.fill();
+    c.fillStyle=d.color; roundRectPath(c,120,barY,Math.max(28,840*d.score/100),24,12); c.fill();
+    y=barY+90;
+  });
+  c.textAlign="center"; c.fillStyle="#ff7a95"; c.font="900 46px "+FONT;
+  c.fillText("你是哪一型？快来测测",W/2,H-118);
+  c.fillStyle="#bdb4bc"; c.font="400 32px "+FONT;
+  c.fillText("相亲市场定位测试 · 进阶版",W/2,H-62);
+  return cv.toDataURL("image/png");
+}
+$("btn-share-img").addEventListener("click", function(){
+  if(!lastResult) return;
+  var url=makeShareCard(lastResult);
+  $("shareCardImg").src=url;
+  var dl=$("shareCardDl");
+  dl.href=url;
+  dl.download="定位指数-"+lastResult.total+"分.png";
+  $("shareCardWrap").classList.remove("hidden");
+  $("shareCardWrap").scrollIntoView({behavior:"smooth",block:"nearest"});
+  toast("分享图已生成，长按图片可以保存");
+});
+$("shareCardClose").addEventListener("click", function(){ $("shareCardWrap").classList.add("hidden"); });
 $("btn-retake").addEventListener("click", function(){ startQuiz(); });
 </script>
 </body>
