@@ -213,7 +213,7 @@
           <div class="dim-card">
             <span class="qcount">报告</span>
             <h3>📋 你会拿到</h3>
-            <p>独立指数（0–100）、三维得分条、你的人格类型、优势与盲区、针对最弱维度的 7 天行动清单和 30 天目标，外加可下载的完整报告和可复制的小红书分享文案。</p>
+            <p>独立指数（0–100）、三维得分条、你的人格类型、优势与盲区、针对最弱维度的 7 天行动清单和 30 天目标，外加可下载的完整报告、可复制的小红书分享文案和一键生成的分享图片。</p>
           </div>
         </div>
       </section>
@@ -231,6 +231,7 @@
             <tr><td>最弱维度诊断 + 行动清单</td><td class="c no">—</td><td class="c yes">✓</td></tr>
             <tr><td>可下载完整报告</td><td class="c no">—</td><td class="c yes">✓</td></tr>
             <tr><td>小红书分享文案</td><td class="c yes">✓</td><td class="c yes">✓ 进阶版</td></tr>
+            <tr><td>分享结果图片</td><td class="c no">—</td><td class="c yes">✓</td></tr>
           </table>
         </div>
       </section>
@@ -346,9 +347,18 @@
 
           <div class="actions-row">
             <button class="btn btn-primary" id="dlBtn" type="button">下载完整报告</button>
+            <button class="btn btn-teal" id="shareImgBtn" type="button">生成分享图</button>
             <button class="btn btn-ghost" id="copyBtn" type="button">复制结果文案</button>
             <button class="btn btn-ghost" id="copyXhsBtn" type="button">复制小红书文案</button>
             <button class="btn btn-ghost" id="restartBtn" type="button">重新测试</button>
+          </div>
+          <div id="shareCardWrap" class="hidden" style="margin-top:16px; text-align:center;">
+            <img id="shareCardImg" alt="分享结果图" style="max-width:100%; border-radius:12px; box-shadow:var(--shadow);" />
+            <div class="actions-row" style="margin-top:12px;">
+              <a class="btn btn-primary" id="shareCardDl" href="#" download="分享图.png">保存图片</a>
+              <button class="btn btn-ghost" id="shareCardClose" type="button">收起</button>
+            </div>
+            <p class="small muted" style="margin-top:8px;">手机上也可以长按图片保存，发小红书时配上复制的文案效果更好。</p>
           </div>
         </div>
       </section>
@@ -733,6 +743,108 @@ a.download = "独立人格测试报告-" + r.total + "分.txt";
 document.body.appendChild(a); a.click();
 setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a);}, 400);
 toast("报告已下载");
+});
+/* =============== 分享图 =============== */
+function roundRectPath(c, x, y, w, h, r){
+c.beginPath();
+c.moveTo(x + r, y);
+c.arcTo(x + w, y, x + w, y + h, r);
+c.arcTo(x + w, y + h, x, y + h, r);
+c.arcTo(x, y + h, x, y, r);
+c.arcTo(x, y, x + w, y, r);
+c.closePath();
+}
+function wrapLines(c, text, maxW){
+var lines = [], line = "";
+for (var i = 0; i < text.length; i++){
+var t = line + text[i];
+if (c.measureText(t).width > maxW && line){ lines.push(line); line = text[i];}
+else line = t;
+}
+if (line) lines.push(line);
+return lines;
+}
+function makeShareCard(r){
+var W = 1080, H = 1350;
+var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+var c = cv.getContext("2d");
+var FONT = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif';
+/* 背景 */
+var g = c.createLinearGradient(0, 0, 0, H);
+g.addColorStop(0, "#fbf6ee"); g.addColorStop(1, "#f4e3cf");
+c.fillStyle = g; c.fillRect(0, 0, W, H);
+/* 装饰圆 */
+c.fillStyle = "rgba(181,80,42,0.07)";
+c.beginPath(); c.arc(985, 110, 190, 0, Math.PI * 2); c.fill();
+c.beginPath(); c.arc(95, 1230, 160, 0, Math.PI * 2); c.fill();
+c.fillStyle = "rgba(46,111,94,0.07)";
+c.beginPath(); c.arc(70, 170, 120, 0, Math.PI * 2); c.fill();
+c.beginPath(); c.arc(1010, 1180, 130, 0, Math.PI * 2); c.fill();
+/* 顶部标签 */
+c.textAlign = "center"; c.textBaseline = "middle";
+c.font = "700 34px " + FONT;
+var tag = "女性独立人格测试 · 进阶版";
+var tw = c.measureText(tag).width + 56;
+c.fillStyle = "#fffdf8"; roundRectPath(c, (W - tw) / 2, 72, tw, 62, 31); c.fill();
+c.strokeStyle = "#b5502a"; c.lineWidth = 2; c.stroke();
+c.fillStyle = "#b5502a"; c.fillText(tag, W / 2, 104);
+/* 指数 */
+c.fillStyle = "#2e6f5e"; c.font = "700 36px " + FONT;
+c.fillText("我 的 独 立 指 数", W / 2, 208);
+c.font = "900 230px " + FONT;
+var numW = c.measureText(String(r.total)).width;
+c.fillStyle = "#b5502a";
+c.fillText(String(r.total), W / 2, 384);
+c.textAlign = "left"; c.fillStyle = "#5c554a"; c.font = "700 44px " + FONT;
+c.fillText("/ 100", W / 2 + numW / 2 + 18, 472);
+/* 类型 */
+c.textAlign = "center";
+c.fillStyle = "#23201b"; c.font = "900 92px " + FONT;
+c.fillText(r.type.name, W / 2, 592);
+c.fillStyle = "#5c554a"; c.font = "400 40px " + FONT;
+var lines = wrapLines(c, r.type.tagline, 880);
+lines.forEach(function(l, i){ c.fillText(l, W / 2, 670 + i * 58);});
+/* 分隔线 */
+var divY = 670 + lines.length * 58 + 28;
+c.strokeStyle = "#ddd2c0"; c.lineWidth = 2;
+c.beginPath(); c.moveTo(120, divY); c.lineTo(960, divY); c.stroke();
+/* 三维条 */
+var dims = [
+{ name: "经济独立", score: r.eco, color: "#b5502a"},
+{ name: "精神独立", score: r.mind, color: "#2e6f5e"},
+{ name: "社交独立", score: r.social, color: "#a97e1f"}
+];
+var y = divY + 58;
+dims.forEach(function(d){
+c.textAlign = "left"; c.fillStyle = "#23201b"; c.font = "700 44px " + FONT;
+c.fillText(d.name, 120, y);
+c.textAlign = "right";
+c.fillText(d.score + " 分", 960, y);
+var barY = y + 32;
+c.fillStyle = "#e7dcc8"; roundRectPath(c, 120, barY, 840, 24, 12); c.fill();
+c.fillStyle = d.color; roundRectPath(c, 120, barY, Math.max(28, 840 * d.score / 100), 24, 12); c.fill();
+y = barY + 90;
+});
+/* 底部 */
+c.textAlign = "center"; c.fillStyle = "#b5502a"; c.font = "900 46px " + FONT;
+c.fillText("你是哪一型？快来测测", W / 2, H - 118);
+c.fillStyle = "#8a7f6e"; c.font = "400 32px " + FONT;
+c.fillText("女性独立人格测试 · 进阶版", W / 2, H - 62);
+return cv.toDataURL("image/png");
+}
+$("shareImgBtn").addEventListener("click", function(){
+if (!lastResult) return;
+var url = makeShareCard(lastResult);
+$("shareCardImg").src = url;
+var dl = $("shareCardDl");
+dl.href = url;
+dl.download = "独立指数-" + lastResult.total + "分.png";
+$("shareCardWrap").classList.remove("hidden");
+$("shareCardWrap").scrollIntoView({behavior:"smooth", block:"nearest"});
+toast("分享图已生成，长按图片可以保存");
+});
+$("shareCardClose").addEventListener("click", function(){
+$("shareCardWrap").classList.add("hidden");
 });
 $("restartBtn").addEventListener("click", function(){ startQuiz();});
 </script>
