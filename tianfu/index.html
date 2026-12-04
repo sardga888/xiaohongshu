@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>天赋测试</title>
+<style>
+:root{
+--bg:#FBF3E2; --surface:#FFFFFF; --surface2:#F8EDD3; --ink:#2B2114; --muted:#7C6B4F; --line:#EDDCB8;
+--accent:#C07A1A; --accent-deep:#9A5F0E; --accent-ink:#fff; --soft:#FBF0DA;
+--shadow:0 8px 28px rgba(160,105,20,.12); --radius:18px;
+--c-create:#c07a1a; --c-logic:#4a7fb5; --c-people:#c2547a; --c-drive:#2e6f5e;
+}
+@media (prefers-color-scheme: dark){
+:root{ --bg:#1C1610; --surface:#282017; --surface2:#342A1B; --ink:#F7EEDC; --muted:#C9B48D; --line:#4A3A22; --accent:#E8A83E; --accent-deep:#E8A83E; --accent-ink:#2A1C05; --soft:#2E2517; --shadow:0 10px 30px rgba(0,0,0,.4);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.65;font-size:16px}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:700px;margin:0 auto;padding:20px 18px 52px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:6px 0 14px;font-size:13px;color:var(--muted)}
+.badge{border:1px solid var(--line);background:var(--surface);padding:6px 10px;border-radius:999px;font-weight:700;color:var(--ink)}
+.hero{padding:8px 0 4px}
+.hero-art{border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(135deg,#FDF6E3,#F6E2B8);padding:26px 22px;margin-bottom:18px;box-shadow:var(--shadow)}
+@media (prefers-color-scheme: dark){.hero-art{background:linear-gradient(135deg,#33270F,#241B0D)}}
+.hero-art .big{font-size:44px;line-height:1.25;font-weight:900;letter-spacing:-.01em;margin:0}
+.hero-art .big em{font-style:normal;color:var(--accent-deep)}
+.hero-art p{margin:10px 0 0;color:var(--muted);font-size:15px}
+.hero h1{font-size:32px;line-height:1.25;margin:10px 0 12px;letter-spacing:-.02em;font-weight:900}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:16.5px;color:var(--muted);margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.meta span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+.price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px}
+.price{font-size:32px;font-weight:900;color:var(--accent)}
+.price-note{font-size:13px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.card+.card{margin-top:16px}
+section{margin-top:28px}
+.sec-title{font-size:22px;margin:0 0 6px;font-weight:900;letter-spacing:-.01em}
+.sec-sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:1px solid var(--line);padding:12px 20px;min-height:48px;font-weight:900;text-decoration:none;background:var(--surface);color:var(--ink);width:100%}
+.btn-primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.btn:active{transform:scale(.98)}
+.btn-row{display:grid;gap:10px;margin-top:16px}
+@media(min-width:560px){.btn-row{grid-template-columns:1fr 1fr}.btn-row .full{grid-column:1/-1}}
+.grid2{display:grid;gap:12px}
+@media(min-width:560px){.grid2{grid-template-columns:1fr 1fr}}
+.dim-card{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--surface)}
+.dim-card .qc{font-size:12px;font-weight:900;letter-spacing:.06em}
+.dim-card h3{margin:4px 0 4px;font-size:16px}
+.dim-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.dim-card .poles{margin-top:8px;font-size:12.5px;font-weight:700;color:var(--ink);background:var(--soft);border-radius:8px;padding:6px 10px;display:inline-block}
+.get-list{margin:0;padding-left:1.2em}
+.get-list li{margin:7px 0;font-size:15px}
+.steps{display:grid;gap:12px}
+.step{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.step .num{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--surface2);color:var(--accent-deep);font-weight:900;display:grid;place-items:center}
+.step h3{margin:0;font-size:15px}.step p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.note{font-size:13px;color:var(--muted);background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:14px}
+.progress-wrap{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.progress{flex:1;height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .3s;width:0}
+.q-dim{font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--accent-deep)}
+.q-title{font-size:21px;line-height:1.4;margin:8px 0 18px;font-weight:900}
+.options{display:grid;gap:10px}
+.opt{width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:15px 16px;min-height:56px;font-size:15.5px;line-height:1.5;display:flex;gap:12px;align-items:flex-start;color:var(--ink)}
+.opt:hover,.opt:focus-visible{border-color:var(--accent);outline:none}
+.opt .letter{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-weight:900;font-size:13px;margin-top:1px}
+.opt.selected{border-color:var(--accent);background:var(--surface2)}
+.nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.text-btn{background:none;border:none;color:var(--muted);font-weight:700;padding:10px;min-height:44px}
+.hidden{display:none!important}
+.score-head{text-align:center}
+.ring-wrap{position:relative;width:168px;height:168px;margin:8px auto 2px}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-bg{stroke:var(--surface2)}.ring-fg{stroke:var(--accent);transition:stroke-dashoffset 1s ease}
+.ring-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-num b{font-size:44px;line-height:1}.ring-num span{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:.12em}
+.result-label{font-size:13px;font-weight:900;letter-spacing:.08em;color:var(--accent-deep)}
+.result-type{font-size:32px;line-height:1.2;margin:6px 0 4px;text-align:center;font-weight:900}
+.result-one{font-size:16px;font-weight:700;color:var(--accent-deep);text-align:center}
+.second-tend{text-align:center;margin-top:10px}
+.second-tend span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;display:inline-block}
+.bars{display:grid;gap:14px;margin:18px 0}
+.bar-row{font-size:14px}
+.bar-row header{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
+.bar-track{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;width:0;transition:width .8s ease}
+.dim-verdict{font-size:13px;color:var(--muted);margin-top:5px}
+.section-title{font-size:16px;font-weight:900;margin:20px 0 6px}
+.copy-box{background:var(--surface2);border:1px dashed var(--line);border-radius:14px;padding:14px;font-size:14px;white-space:pre-wrap;word-break:break-word}
+ul.tight{margin:6px 0 0;padding-left:1.2em}ul.tight li{margin:6px 0;font-size:15px}
+.share-preview{margin-top:16px;text-align:center}
+.share-preview img{max-width:min(340px,100%);height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.footer{font-size:12px;color:var(--muted);text-align:center;padding:22px 10px 0;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar"><span>天赋测试</span><span class="badge">20 题 · 四维深度测评</span></div>
+
+<!-- HERO / INTRO -->
+<div id="view-intro">
+<div class="hero">
+<div class="hero-art">
+<p class="big">你的天赋，<br>是<em>哪一种</em>？</p>
+<p>每个人都有一种最自然、最省力的方式：有人靠点子，有人靠逻辑，有人靠读人，有人靠先干起来。这套测试帮你把它找出来。</p>
+</div>
+<h1>天赋测试，你的天赋是哪一种？</h1>
+<p class="lead">20 道题，从<strong>创造力、逻辑力、共情力、行动力</strong>四个维度算出你的天赋指数，匹配 6 种天赋类型——发现你最自然、最省力的优势。</p>
+<div class="meta"><span>⏱ 约 7 分钟</span><span>📋 20 道题 · 四维拆解</span><span>🎯 天赋指数 0–100</span><span>📥 含可下载报告</span><span>🖼 可生成分享图</span></div>
+<div class="price-row"><span class="price">¥0.99</span><span class="price-note">一次付费，小红书下单后点开链接直接答题、直接看完整报告</span></div>
+<div class="btn-row">
+<button class="btn btn-primary full" id="heroStartBtn" type="button">开始答题 →</button>
+</div>
+</div>
+
+<section>
+<h2 class="sec-title">测什么：四个维度</h2>
+<p class="sec-sub">天赋不是玄学，是你做事时最省力的那种方式。拆开看，是这四件具体的事。</p>
+<div class="grid2">
+<div class="dim-card"><span class="qc" style="color:var(--c-create)">5 题 · 维度一</span><h3>💡 创造力</h3><p>点子对你来说是冒出来的，还是挤出来的——面对空白、开放任务和“想点新花样”时，你的第一反应。</p><span class="poles">原创开辟 ↔ 借鉴改良</span></div>
+<div class="dim-card"><span class="qc" style="color:var(--c-logic)">5 题 · 维度二</span><h3>🧩 逻辑力</h3><p>复杂的事到你手里会变简单还是变头疼——拆解问题、判断真假、推演因果，是你的本能还是负担。</p><span class="poles">靠拆解推演 ↔ 凭感觉走</span></div>
+<div class="dim-card"><span class="qc" style="color:var(--c-people)">5 题 · 维度三</span><h3>💬 共情力</h3><p>你先读懂人，还是先看事本身——感知别人没说出口的情绪和需求，对你来说是自然还是费力。</p><span class="poles">先读懂人 ↔ 专注事本身</span></div>
+<div class="dim-card"><span class="qc" style="color:var(--c-drive)">5 题 · 维度四</span><h3>🚀 行动力</h3><p>开始一件事对你来说有多难——是先干起来边做边改，还是想好了再动、想着想着就放下了。</p><span class="poles">先干起来 ↔ 想好了再动</span></div>
+</div>
+</section>
+
+<section>
+<h2 class="sec-title">你会拿到</h2>
+<div class="card">
+<ul class="get-list">
+<li><strong>天赋指数（0–100）</strong>：四维平均分，一眼看清你的整体状态。</li>
+<li><strong>你的天赋类型</strong>：6 种类型中和你最接近的一种，接近时还会显示第二倾向。</li>
+<li><strong>四维得分与逐维解读</strong>：每一维你是高、中还是低，强在哪、卡在哪，说清楚。</li>
+<li><strong>优势面 + 需留意的另一面</strong>：天赋的两面都讲，不只夸你。</li>
+<li><strong>最适合发展的方向</strong>：你的天赋在哪类事情上最吃香。</li>
+<li><strong>针对最弱维度的 7 天行动清单 + 30 天目标</strong>：短板不用怕，给你能立刻上手的小步子。</li>
+<li><strong>可下载完整报告 + 可生成分享图</strong>：结果卡画好就能存图发小红书。</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2 class="sec-title">先试一题（不计分）</h2>
+<p class="sec-sub">感受一下题目的样子，正式版 20 题都是这种贴近日常的选择题。</p>
+<div class="card">
+<p class="q-dim">创造力 · 预览题</p>
+<p class="q-title" style="font-size:19px">领导说“这次活动要有点新意思”，你第一反应是？</p>
+<div class="options" id="sampleOpts">
+<button class="opt" type="button"><span class="letter">A</span><span>脑子里马上冒出两三个点子，先说出来再筛</span></button>
+<button class="opt" type="button"><span class="letter">B</span><span>先看看别人家怎么做过，再想想怎么改出自己的</span></button>
+<button class="opt" type="button"><span class="letter">C</span><span>先把常规方案列出来，保证不出错再说</span></button>
+<button class="opt" type="button"><span class="letter">D</span><span>等别人先提，我再补充</span></button>
+</div>
+<p class="note" id="sampleNote">点任意一个选项看看 ↓ 正式版里，每个选择都会计入四维得分，最后算出你的天赋指数和类型。</p>
+</div>
+</section>
+
+<section>
+<h2 class="sec-title">怎么开始</h2>
+<div class="steps">
+<div class="step"><span class="num">1</span><div><h3>在小红书下单 ¥0.99</h3><p>在小红书商品页下单付款，支持微信、支付宝付款。</p></div></div>
+<div class="step"><span class="num">2</span><div><h3>查收自动发货的测试链接</h3><p>付款成功后，系统会自动私信把测试链接发给你，不用等人工。</p></div></div>
+<div class="step"><span class="num">3</span><div><h3>点开链接，直接答题</h3><p>点开链接就能直接答题，20 道题答完立刻出完整报告，不用再输任何码。</p></div></div>
+</div>
+</section>
+
+<section id="startSec">
+<div class="card">
+<h2 style="margin:0;font-weight:900">开始天赋测试 · ¥0.99</h2>
+<p style="color:var(--muted);font-size:14px;margin:6px 0 0">小红书下单付款后点开链接直接答题：20 道题，约 7 分钟，答完立刻看完整报告。</p>
+<div class="btn-row"><button class="btn btn-primary full" id="startBtn" type="button">开始答题 →</button></div>
+</div>
+<p class="footer">本测试为娱乐性质的自我探索工具，结果仅供参考，不构成职业、心理或教育方面的建议。<br>天赋类型是帮你认识自己的一个角度，不是给你贴标签、定终身。</p>
+</section>
+</div>
+
+<!-- QUIZ -->
+<section id="view-quiz" class="hidden" style="margin-top:6px">
+<div class="card">
+<div class="progress-wrap"><span id="progress-text" style="font-size:13px;font-weight:800;white-space:nowrap">1 / 20</span><div class="progress"><i id="progress-bar"></i></div></div>
+<div class="q-dim" id="q-dim"></div>
+<h2 class="q-title" id="q-title"></h2>
+<div class="options" id="q-options"></div>
+<div class="nav-row"><button class="text-btn" id="btn-back" type="button">← 上一题</button><span style="font-size:13px;color:var(--muted)">选完自动下一题</span></div>
+</div>
+</section>
+
+<!-- RESULT -->
+<section id="view-result" class="hidden" style="margin-top:6px">
+<div class="card">
+<div class="score-head">
+<p class="result-label">你的天赋指数</p>
+<div class="ring-wrap">
+<svg width="168" height="168" viewBox="0 0 168 168"><circle class="ring-bg" cx="84" cy="84" r="74" fill="none" stroke-width="12"/><circle class="ring-fg" id="ringFg" cx="84" cy="84" r="74" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465"/></svg>
+<div class="ring-num"><b id="scoreNum">0</b><span>满分 100</span></div>
+</div>
+</div>
+<div class="result-type" id="r-type"></div>
+<div class="result-one" id="r-one"></div>
+<div class="second-tend hidden" id="r-second-wrap"><span id="r-second"></span></div>
+<p id="r-desc" style="margin:12px 0 0"></p>
+<div class="bars" id="r-bars"></div>
+<h3 class="section-title">你的优势面</h3>
+<ul class="tight" id="r-strengths"></ul>
+<h3 class="section-title">需留意的另一面</h3>
+<ul class="tight" id="r-tradeoffs"></ul>
+<h3 class="section-title">最适合发展的方向</h3>
+<p id="r-direction" style="margin:0"></p>
+<h3 class="section-title">为什么是这个结果</h3>
+<p id="r-evidence" style="margin:0"></p>
+<h3 class="section-title" id="r-plan-title">针对最弱维度 · 接下来 7 天做这几件小事</h3>
+<ul class="tight" id="r-plan"></ul>
+<h3 class="section-title">30 天目标</h3>
+<p id="r-goal" style="margin:0;background:var(--soft);padding:12px 14px;border-radius:12px"></p>
+</div>
+
+<div class="card">
+<strong>📋 把结果发出去，让朋友猜你是哪一型</strong>
+<p style="color:var(--muted);font-size:14px;margin:6px 0 12px">点「生成分享图」会画一张结果卡，存下来就能发小红书；文案也帮你写好了，复制就能发。</p>
+<div class="copy-box" id="share-text"></div>
+<div class="share-preview hidden" id="share-preview">
+<img id="share-img" alt="天赋测试结果分享图" />
+<p style="font-size:13px;color:var(--muted);margin:8px 0 0">长按图片也可以保存到相册</p>
+</div>
+<div class="btn-row">
+<button class="btn btn-primary" id="btn-share-img" type="button">生成分享图</button>
+<button class="btn hidden" id="btn-save-img" type="button">保存图片</button>
+<button class="btn hidden" id="btn-hide-img" type="button">收起</button>
+<button class="btn" id="btn-dl" type="button">下载完整报告</button>
+<button class="btn" id="btn-copy-share" type="button">复制结果文案</button>
+<button class="btn" id="btn-copy-xhs" type="button">复制小红书文案</button>
+<button class="btn" id="btn-retake" type="button">重新测试</button>
+</div>
+</div>
+<p class="footer">本测试仅供娱乐和自我参考，不构成职业、心理或教育方面的建议。<br>类型只是你现在的状态，不是终身定论——多试、多做，天赋会越用越明显。付款后没收到测试链接，请凭订单在小红书订单页联系店主补发。</p>
+</section>
+</div>
+<div class="toast" id="toast">已复制 ✓</div>
+
+<script>
+"use strict";
+/* ===== 测评核心：与 quiz.json (schema 1.1) 完全一致 ===== */
+var DIMS = [
+{id:"create", name:"创造力", color:"#c07a1a", low:"借鉴改良", high:"原创开辟"},
+{id:"logic",  name:"逻辑力", color:"#4a7fb5", low:"凭感觉走", high:"靠拆解推演"},
+{id:"people", name:"共情力", color:"#c2547a", low:"专注事本身", high:"先读懂人"},
+{id:"drive",  name:"行动力", color:"#2e6f5e", low:"想好了再动", high:"先干起来"}
+];
+var QUESTIONS = [
+{dim:"create", q:"领导说“这次活动要有点新意思”，你第一反应是？", opts:[
+{t:"脑子里马上冒出两三个点子，先说出来再筛", s:2},
+{t:"先看看别人家怎么做过，再想想怎么改出自己的", s:1},
+{t:"先把常规方案列出来，保证不出错再说", s:-1},
+{t:"等别人先提，我再补充", s:-2}]},
+{dim:"create", q:"看到别人做出来的好东西（视频、海报、手作），你通常会？", opts:[
+{t:"先研究它好在哪，再想想能不能借鉴", s:1},
+{t:"立刻想“我要是用另一种方式做会是什么样”", s:2},
+{t:"看过就过了，很少往下想", s:-2},
+{t:"觉得好就收藏，想着以后可能用得上", s:-1}]},
+{dim:"create", q:"刷到一个有意思的新点子，你通常会？", opts:[
+{t:"转给朋友看看，听听他们觉得怎么样", s:-1},
+{t:"觉得有意思，但很少真的去做", s:-2},
+{t:"当天就动手试一下，哪怕做得很粗糙", s:2},
+{t:"先记下来，等有空再慢慢琢磨", s:1}]},
+{dim:"create", q:"你花心思准备的方案被否了，你会？", opts:[
+{t:"按意见改成稳妥版，能过就行", s:-1},
+{t:"先问清楚哪里不行，再针对性改", s:1},
+{t:"挺受打击的，暂时不想再想新的了", s:-2},
+{t:"换个角度再想一版，否掉的是方案不是我", s:2}]},
+{dim:"create", q:"要给一把普通的伞想个新卖点，你的第一感觉是？", opts:[
+{t:"这种题最头疼，宁愿去做执行", s:-2},
+{t:"挺有意思的，脑子里已经有画面了", s:2},
+{t:"有点难，得花点时间硬想", s:-1},
+{t:"可以想想，但得先看看市面上都有什么卖点", s:1}]},
+{dim:"logic", q:"要规划一次多人旅行（时间、预算、路线都要定），你通常？", opts:[
+{t:"看看别人攻略怎么走，跟着走就行", s:-1},
+{t:"先定大方向，细节边走边定", s:1},
+{t:"先列约束条件，再排出几套方案比一比", s:2},
+{t:"最怕这种事，宁愿别人安排好我跟着", s:-2}]},
+{dim:"logic", q:"别人跟你讲一件复杂的事，你更容易注意到？", opts:[
+{t:"他话里的逻辑漏洞和前后矛盾", s:2},
+{t:"事情的关键节点和因果链", s:1},
+{t:"他讲这件事时的情绪和态度", s:-1},
+{t:"大概听个意思，细节记不住", s:-2}]},
+{dim:"logic", q:"要做一个重要决定，你通常会？", opts:[
+{t:"问两三个懂行的人，再结合自己的判断", s:1},
+{t:"跟着感觉走，顺眼就定了", s:-1},
+{t:"纠结很久，最后经常靠抛硬币、随缘", s:-2},
+{t:"列出利弊和可能性，算清楚再拍板", s:2}]},
+{dim:"logic", q:"看到网上一个传得很火的说法，你会？", opts:[
+{t:"看个热闹，真假无所谓", s:-2},
+{t:"先查查来源和数据，再决定信不信", s:2},
+{t:"大家都这么说，应该八九不离十", s:-1},
+{t:"看看评论区有没有人反驳，再判断", s:1}]},
+{dim:"logic", q:"玩解谜、推理或策略类游戏时，你通常？", opts:[
+{t:"喜欢自己推导出答案，享受一步步解开的过程", s:2},
+{t:"更喜欢轻松的玩法，太费脑的容易放弃", s:-1},
+{t:"愿意慢慢琢磨，卡住了再看提示", s:1},
+{t:"基本不玩这类游戏，觉得累", s:-2}]},
+{dim:"people", q:"好朋友发来一句“没事”，但你感觉不太对，你会？", opts:[
+{t:"回个表情包，先不追问", s:-1},
+{t:"她说没事就没事，不多想", s:-2},
+{t:"直接问一句“你是不是有心事，我听着呢”", s:2},
+{t:"回一句“在呢，想说随时说”，等她自己开口", s:1}]},
+{dim:"people", q:"团队里两个人闹别扭，气氛很僵，你通常？", opts:[
+{t:"等他们自己解决，不掺和", s:-1},
+{t:"私下分别聊聊，听听两边的想法", s:1},
+{t:"觉得尴尬，躲得远远的", s:-2},
+{t:"能看出来各自在意什么，找个台阶让两人缓和", s:2}]},
+{dim:"people", q:"和刚认识的人聊天，你更容易？", opts:[
+{t:"不太主动，等对方找话题", s:-2},
+{t:"很快找到对方感兴趣的话题，聊起来不冷场", s:2},
+{t:"聊几句就不知道说什么了", s:-1},
+{t:"先听对方说，再顺着他的话接", s:1}]},
+{dim:"people", q:"别人向你倾诉烦恼时，你会？", opts:[
+{t:"先接住他的情绪，让他觉得被理解了再说别的", s:2},
+{t:"忍不住马上给建议，帮他解决问题", s:-1},
+{t:"认真听完，再帮他一起想办法", s:1},
+{t:"有点不知道怎么接，只能附和几句", s:-2}]},
+{dim:"people", q:"想让别人接受你的想法，你通常会？", opts:[
+{t:"把理由讲清楚，摆事实给他看", s:1},
+{t:"直接说“我觉得这样更好”，爱听不听", s:-1},
+{t:"先想对方在意什么，再换成他能接受的说法", s:2},
+{t:"很少主动说服别人，怕起冲突", s:-2}]},
+{dim:"drive", q:"有个一直想做的事（学画画、练跑步、搞副业），你通常？", opts:[
+{t:"想了很久，但总觉得时机还没到", s:-1},
+{t:"先做个计划，定好开始的日子", s:1},
+{t:"想法很多，真正开始的很少", s:-2},
+{t:"今天就开始，先做最小的一步", s:2}]},
+{dim:"drive", q:"原定计划突然被打乱，你会？", opts:[
+{t:"马上调整，先干能干的部分", s:2},
+{t:"有点懵，需要缓一会儿再说", s:-1},
+{t:"重新排一下，尽快回到正轨", s:1},
+{t:"计划一乱就容易全盘放弃", s:-2}]},
+{dim:"drive", q:"面对一件拖了很久的事，你会？", opts:[
+{t:"干脆假装它不存在", s:-2},
+{t:"拆成一小步，先把第一步干了再说", s:2},
+{t:"越拖越不想碰，能拖就拖", s:-1},
+{t:"给自己定个截止时间，逼自己一把", s:1}]},
+{dim:"drive", q:"一个好机会突然出现，但你准备还不足，你会？", opts:[
+{t:"犹豫很久，等想好了机会也没了", s:-1},
+{t:"快速评估一下，觉得能行就上", s:1},
+{t:"先接下来，边做边补", s:2},
+{t:"直接放弃，没准备好不敢接", s:-2}]},
+{dim:"drive", q:"坚持一件事（打卡、练琴、存钱），你通常？", opts:[
+{t:"开头很猛，慢慢就没了动静", s:-1},
+{t:"靠打卡和计划撑着，偶尔会断几天", s:1},
+{t:"很难坚持超过一周", s:-2},
+{t:"能长期坚持，中断了也能马上捡起来", s:2}]}
+];
+var RESULTS = [
+{id:"creator", name:"创意造梦型", priority:1, target:{create:90, logic:35, people:40, drive:45},
+hook:"你脑子里总有别人想不到的点子。",
+desc:"你最省力的方式是凭空生有：别人看到的是现成的东西，你看到的是它还能变成什么。点子对你来说不是挤出来的，是冒出来的。",
+strengths:["点子多、角度新","不怕从零开始"],
+tradeoffs:["容易同时开很多坑，收尾靠意志力","太新的想法一开始很难被理解"],
+behavior:"拿到一个开放任务时，你通常先想出几种完全不同的做法，再挑一个最有意思的推进。",
+evidence:"你的创造力倾向为 {create}，更接近原创开辟而不是借鉴改良。",
+share:"测出来我是创意造梦型，脑子里停不下来想点子。",
+direction:"内容创作、设计、策划、产品、短视频、手作——越需要“从无到有”的地方，你越如鱼得水。"},
+{id:"analyst", name:"逻辑拆解型", priority:2, target:{create:35, logic:90, people:35, drive:40},
+hook:"复杂的东西到你手里，总能变得清清楚楚。",
+desc:"你最省力的方式是拆解：别人看到一团乱麻，你看到结构、因果和优先级。想清楚再动手，是你的节奏。",
+strengths:["看问题准、想得深","不容易被带节奏"],
+tradeoffs:["想得太多有时会拖慢行动","太讲道理，偶尔显得不够有人情味"],
+behavior:"遇到难题时，你通常先把条件和目标列清楚，再一步步推导出最靠谱的解法。",
+evidence:"你的逻辑力倾向为 {logic}，更接近靠拆解推演而不是凭感觉走。",
+share:"测出来我是逻辑拆解型，先想清楚，再动手。",
+direction:"数据分析、编程、研究、财务、策略、法务——越需要“想清楚”的地方，你越稳。"},
+{id:"connector", name:"人心洞察型", priority:3, target:{create:40, logic:35, people:90, drive:45},
+hook:"你总能先一步读懂别人的真实想法。",
+desc:"你最省力的方式在人身上：别人还在听说了什么，你已经听到没说出口的那部分。让人舒服、被理解，是你自带的能力。",
+strengths:["读人准、共情强","走到哪都能快速建立信任"],
+tradeoffs:["太在意别人感受，容易累着自己","自己的需求常常排在最后"],
+behavior:"和人打交道时，你通常先感知对方的情绪和需求，再决定说什么、怎么做。",
+evidence:"你的共情力倾向为 {people}，更接近先读懂人而不是只专注事本身。",
+share:"测出来我是人心洞察型，最擅长的事是读懂人。",
+direction:"销售、咨询、教育、心理、社群运营、HR——越需要“懂人”的地方，你越吃香。"},
+{id:"driver", name:"行动开路型", priority:4, target:{create:45, logic:40, people:35, drive:90},
+hook:"别人还在想，你已经在路上了。",
+desc:"你最省力的方式是先干起来：计划可以边做边改，但不开始就什么都没有。行动本身就是你的思考方式。",
+strengths:["执行力强、恢复快","机会出现时总能第一时间接住"],
+tradeoffs:["有时跑得太快，来不及想清楚方向","容易把休息当成偷懒"],
+behavior:"有想法时，你通常先迈出最小的一步，在做的过程中再调整方向。",
+evidence:"你的行动力倾向为 {drive}，更接近先干起来而不是想好了再动。",
+share:"测出来我是行动开路型，想做就先干起来。",
+direction:"创业、运营、项目管理、带团队、销售拓展——越需要“先干起来”的地方，你越能冲。"},
+{id:"polymath", name:"全能均衡型", priority:5, target:{create:75, logic:75, people:75, drive:75},
+hook:"你没有短板，哪边需要你，你就能顶上。",
+desc:"你最省力的方式是均衡：想点子、讲逻辑、懂人心、能落地，四样都不弱。别人需要专精一项，你靠的是样样都拿得出手。",
+strengths:["适应力强，换赛道也不慌","一个人能顶一个小团队"],
+tradeoffs:["样样都会，有时反而不知道主攻哪一样","容易被拉去补位，自己的主线被打断"],
+behavior:"面对新任务时，你通常能快速判断它需要哪种能力，并调出对应的那一面。",
+evidence:"你的四项倾向都在中高位置，没有明显的短板。",
+share:"测出来我是全能均衡型，没有短板就是我的天赋。",
+direction:"产品经理、主理人、自由职业、多面手岗位——越需要“一个人顶一个团队”的地方，你越合适。"},
+{id:"sprout", name:"潜力待点亮型", priority:6, target:{create:35, logic:35, people:35, drive:35},
+hook:"你的天赋还没被点亮，不是不存在。",
+desc:"现在的你更像一张没写满的纸：四项得分都不算高，不代表你没有天赋，只代表你还没找到那个一做就顺手、越做越有劲的方向。很多人都是先试出来的。",
+strengths:["可塑性强，没有被定型","愿意尝试，起点低反而包袱小"],
+tradeoffs:["容易觉得自己“没什么特别的”","试得不够多，下结论太早"],
+behavior:"面对新事情时，你通常比较谨慎，先看看再说——这没什么不好，只是需要多给自己几次试的机会。",
+evidence:"你的四项倾向目前都不算高，说明还没找到最顺手的那条路。",
+share:"测出来我是潜力待点亮型，天赋这东西，试了才知道。",
+direction:"先别急着定方向：从感兴趣的小事试起——写作、手工、运动、社群，试够了，天赋自己会冒出来。"}
+];
+var DIM_VERDICT = {
+create:{high:"点子对你来说是冒出来的，不是挤出来的，这是你最省力的优势。",
+mid:"你有想法，但常常停在“想想”阶段，动手那一下还差点火候。",
+low:"原创不是你的第一反应，你更习惯在现成的基础上做优化——稳，但也容易埋没新可能。"},
+logic:{high:"复杂到你手里会变简单，拆解和判断是你的本能。",
+mid:"大事能想清楚，小事常凭感觉，逻辑这块时灵时不灵。",
+low:"你更信感觉和经验，遇到需要算清楚的事容易绕开。"},
+people:{high:"读人是你自带的能力，别人还没说出口，你已经懂了。",
+mid:"你能照顾到别人的感受，但有时会后知后觉。",
+low:"你更专注事情本身，读人心思对你来说是件费力的事。"},
+drive:{high:"开始对你来说最容易，先干起来再调整是你的节奏。",
+mid:"你能行动，但需要推一把：计划、deadline 或者别人的一句催。",
+low:"想得多、动得少，开始那一步对你来说最难。"}
+};
+var PLANS = {
+create:{items:[
+"今天：找一个你常用的东西，想出 3 个让它变得不一样的点子写下来",
+"第 2 天：刷到喜欢的视频/海报时多问一句“它好在哪”并记下来",
+"第 3 天：给一件小事换个做法",
+"第 4 天：花 20 分钟做一次点子发散，一个主题写 10 个点子",
+"第 5 天：把记下的一个点子动手试一次",
+"第 6 天：拆解一个你欣赏的创作者的作品",
+"第 7 天：整理本周点子清单，挑一个最想继续做的定下周小目标"],
+goal:"30 天内完成一次“从想法到成品”的小闭环：不用大，一个手作、一篇短文、一个小改造都行。"},
+logic:{items:[
+"今天：遇到选择先写下想要的结果",
+"第 2 天：看一条热搜，问自己证据是什么、有没有反例",
+"第 3 天：把一件纠结的事拆成现状、目标、卡住的点写下来",
+"第 4 天：玩一局解谜、数独或策略游戏",
+"第 5 天：回看一次做错的决定，写下漏掉了哪个信息",
+"第 6 天：学一个新工具的基础用法并用它整理一件手头的事",
+"第 7 天：向朋友讲清楚一件复杂的事"],
+goal:"30 天内养成习惯：做重要决定前先写 3 行——目标、约束、备选方案。"},
+people:{items:[
+"今天：主动问一个人“你最近怎么样”并认真听完",
+"第 2 天：聊天时忍住先给建议，先复述一遍对方的感受",
+"第 3 天：观察一个人的情绪并记下来",
+"第 4 天：向欣赏的人请教一个问题，认真听不打断",
+"第 5 天：给很久没联系的朋友发条问候",
+"第 6 天：遇到分歧先说“我理解你的意思是……”再表达自己",
+"第 7 天：复盘本周哪次猜对/猜错了别人的心思"],
+goal:"30 天内做到三次“先理解，再回应”：一次倾听、一次确认、一次换位。"},
+drive:{items:[
+"今天：把一件拖着的事拆成 5 分钟能做完的第一步，现在就做",
+"第 2 天：给想做的事定一个“最小开始”",
+"第 3 天：用番茄钟工作 25 分钟不碰手机",
+"第 4 天：把一个总让你分心的 App 移到最后一屏",
+"第 5 天：找一个人公开你的小目标，让他一周后问你进度",
+"第 6 天：完成一件想了很久但没开始的小事",
+"第 7 天：复盘本周哪天行动最顺，把它固定下来"],
+goal:"30 天内让“开始”变成默认动作：每天做一件 5 分钟就能启动的小事。"}
+};
+var CLOSE_THRESHOLD = 15;   /* quiz.json: close_dimension_threshold */
+var SECONDARY_THRESHOLD = 5; /* quiz.json: secondary_result_threshold */
+</script>
+
+<script>
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var toastTimer = null;
+function toast(txt){ var t=$("toast"); t.textContent=txt; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show");},2200); }
+function copyText(txt, okMsg){
+  function done(){ toast(okMsg); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){fallback();}); } else fallback();
+  function fallback(){ var ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); done();}catch(e){toast("复制失败，请长按手动复制");} document.body.removeChild(ta); }
+}
+function dimMeta(id){ for(var i=0;i<DIMS.length;i++){ if(DIMS[i].id===id) return DIMS[i]; } return DIMS[0]; }
+function levelOf(v){ return v>=70?"high":(v>=45?"mid":"low"); }
+
+/* ===== 计分：与 quiz.json 的 scoring 一致 =====
+   每维 raw = 选项分值之和；按该维全部选项的理论 min/max 归一化到 0–100；
+   结果用加权 RMS 距离匹配 target；match = floor(max(0,100-距离)+0.5)；
+   平局依次按：距离小 → 15 分内接近的维度数多 → priority 小 → 结果 id 字典序。 */
+function computeScores(answers){
+  var raw={}, mn={}, mx={};
+  DIMS.forEach(function(d){ raw[d.id]=0; mn[d.id]=0; mx[d.id]=0; });
+  QUESTIONS.forEach(function(q,i){
+    var lo=Infinity, hi=-Infinity;
+    q.opts.forEach(function(o){ if(o.s<lo) lo=o.s; if(o.s>hi) hi=o.s; });
+    mn[q.dim]+=lo; mx[q.dim]+=hi;
+    if(answers[i]!==null && answers[i]!==undefined){ raw[q.dim]+=q.opts[answers[i]].s; }
+  });
+  var scores={};
+  DIMS.forEach(function(d){ scores[d.id]=Math.round((raw[d.id]-mn[d.id])/(mx[d.id]-mn[d.id])*100); });
+  return scores;
+}
+function matchResults(scores){
+  var ranked = RESULTS.map(function(r){
+    var sum=0, wsum=0, close=0;
+    DIMS.forEach(function(d){
+      var w=1; /* quiz.json 四个维度 weight 均为 1 */
+      var diff=scores[d.id]-r.target[d.id];
+      sum+=w*diff*diff; wsum+=w;
+      if(Math.abs(diff)<=CLOSE_THRESHOLD) close++;
+    });
+    var dist=Math.sqrt(sum/wsum);
+    return {result:r, distance:dist, close:close, match:Math.floor(Math.max(0,100-dist)+0.5)};
+  });
+  ranked.sort(function(a,b){
+    if(a.distance!==b.distance) return a.distance-b.distance;
+    if(a.close!==b.close) return b.close-a.close;
+    if(a.result.priority!==b.result.priority) return a.result.priority-b.result.priority;
+    return a.result.id<b.result.id?-1:(a.result.id>b.result.id?1:0);
+  });
+  return ranked;
+}
+
+/* ===== 预览题 ===== */
+var sampleOpts = $("sampleOpts").querySelectorAll(".opt");
+Array.prototype.forEach.call(sampleOpts, function(btn){ btn.addEventListener("click", function(){ Array.prototype.forEach.call(sampleOpts,function(b){b.classList.remove("selected");}); btn.classList.add("selected"); $("sampleNote").textContent="这题没有标准答案，正式版看的是你的整体倾向：点子是冒出来的还是挤出来的、想事情靠拆解还是靠感觉。准备好了就直接开始答题 ↓"; }); });
+
+/* ===== 答题流程 ===== */
+$("heroStartBtn").addEventListener("click", function(){ startQuiz(); });
+$("startBtn").addEventListener("click", function(){ startQuiz(); });
+var current=0, answers=[];
+var elIntro=$("view-intro"), elQuiz=$("view-quiz"), elResult=$("view-result");
+function show(view){ elIntro.classList.add("hidden"); elQuiz.classList.add("hidden"); elResult.classList.add("hidden"); view.classList.remove("hidden"); window.scrollTo({top:0,behavior:"smooth"}); }
+function startQuiz(){ current=0; answers=new Array(QUESTIONS.length).fill(null); show(elQuiz); renderQ(); }
+function renderQ(){
+  var item=QUESTIONS[current];
+  $("progress-text").textContent=(current+1)+" / "+QUESTIONS.length;
+  $("progress-bar").style.width=Math.round(current/QUESTIONS.length*100)+"%";
+  $("q-dim").textContent=dimMeta(item.dim).name+" · QUESTION "+String(current+1).padStart(2,"0");
+  $("q-title").textContent=item.q;
+  $("btn-back").style.visibility=current===0?"hidden":"visible";
+  var box=$("q-options"); box.innerHTML="";
+  var letters=["A","B","C","D"];
+  item.opts.forEach(function(opt,idx){
+    var b=document.createElement("button"); b.type="button"; b.className="opt"+(answers[current]===idx?" selected":"");
+    b.innerHTML='<span class="letter">'+letters[idx]+'</span><span></span>';
+    b.querySelector("span:last-child").textContent=opt.t;
+    b.addEventListener("click", function(){ answers[current]=idx; var all=box.querySelectorAll(".opt"); Array.prototype.forEach.call(all,function(x){x.classList.remove("selected");}); b.classList.add("selected"); setTimeout(function(){ if(current<QUESTIONS.length-1){current++; renderQ();} else finish(); },220); });
+    box.appendChild(b);
+  });
+}
+$("btn-back").addEventListener("click", function(){ if(current>0){ current--; renderQ(); } });
+
+/* ===== 结果 ===== */
+var lastResult=null;
+function finish(){
+  $("progress-bar").style.width="100%";
+  var scores=computeScores(answers);
+  var index=Math.round((scores.create+scores.logic+scores.people+scores.drive)/4);
+  var ranked=matchResults(scores);
+  var best=ranked[0], second=ranked[1];
+  var hasSecond = second && (best.match-second.match)<=SECONDARY_THRESHOLD;
+  var weakDim=DIMS[0].id;
+  DIMS.forEach(function(d){ if(scores[d.id]<scores[weakDim]) weakDim=d.id; });
+  var type=best.result;
+  var evidence=type.evidence.replace("{create}",scores.create+" 分").replace("{logic}",scores.logic+" 分").replace("{people}",scores.people+" 分").replace("{drive}",scores.drive+" 分");
+  lastResult={index:index, scores:scores, type:type, second:hasSecond?second.result:null, secondMatch:hasSecond?second.match:null, bestMatch:best.match, weakDim:weakDim, evidence:evidence};
+
+  $("r-type").textContent=type.name;
+  $("r-one").textContent=type.hook;
+  if(hasSecond){ $("r-second").textContent="第二倾向："+second.result.name+"（匹配度 "+second.match+"，和第一名只差 "+(best.match-second.match)+" 分）"; $("r-second-wrap").classList.remove("hidden"); }
+  else { $("r-second-wrap").classList.add("hidden"); }
+  $("r-desc").textContent=type.desc+" "+type.behavior;
+  var barsBox=$("r-bars"); barsBox.innerHTML="";
+  DIMS.forEach(function(d){
+    var row=document.createElement("div"); row.className="bar-row";
+    row.innerHTML='<header><span>'+d.name+'</span><span>'+scores[d.id]+' 分</span></header><div class="bar-track"><div class="bar-fill" data-w="'+scores[d.id]+'" style="background:'+d.color+'"></div></div><p class="dim-verdict">'+DIM_VERDICT[d.id][levelOf(scores[d.id])]+'</p>';
+    barsBox.appendChild(row);
+  });
+  function fillList(id, arr){ var ul=$(id); ul.innerHTML=""; arr.forEach(function(it){ var li=document.createElement("li"); li.textContent=it; ul.appendChild(li); }); }
+  fillList("r-strengths", type.strengths);
+  fillList("r-tradeoffs", type.tradeoffs);
+  $("r-direction").textContent=type.direction;
+  $("r-evidence").textContent=evidence;
+  $("r-plan-title").textContent="针对最弱维度（"+dimMeta(weakDim).name+" "+scores[weakDim]+" 分）· 接下来 7 天做这几件小事";
+  var plan=PLANS[weakDim];
+  fillList("r-plan", plan.items);
+  $("r-goal").textContent="🎯 "+plan.goal;
+  var share=type.share+"\n我的天赋指数是 "+index+" 分 —— "+type.name+"\n"+type.hook+"\n创造力 "+scores.create+"｜逻辑力 "+scores.logic+"｜共情力 "+scores.people+"｜行动力 "+scores.drive+(hasSecond?"\n第二倾向："+second.result.name:"")+"\n你是哪一型？快来测测👇";
+  $("share-text").textContent=share;
+  elResult.dataset.share=share;
+  /* reset share image state */
+  $("share-preview").classList.add("hidden"); $("btn-save-img").classList.add("hidden"); $("btn-hide-img").classList.add("hidden"); shareDataUrl=null;
+  show(elResult);
+  var ring=$("ringFg"), C=465;
+  requestAnimationFrame(function(){ ring.style.strokeDashoffset=String(C-C*index/100); Array.prototype.forEach.call(barsBox.querySelectorAll(".bar-fill"), function(el){ el.style.width=el.getAttribute("data-w")+"%"; }); });
+  var start=null; function tick(ts){ if(!start) start=ts; var p=Math.min((ts-start)/900,1); $("scoreNum").textContent=String(Math.round(index*p)); if(p<1) requestAnimationFrame(tick); } requestAnimationFrame(tick);
+}
+
+/* ===== 分享图：canvas 1080×1350 ===== */
+var shareDataUrl=null;
+function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function wrapText(ctx, text, cx, y, maxW, lh){
+  var lines=[], line="";
+  for(var i=0;i<text.length;i++){ var test=line+text[i]; if(ctx.measureText(test).width>maxW && line){ lines.push(line); line=text[i]; } else line=test; }
+  if(line) lines.push(line);
+  lines.forEach(function(l,idx){ ctx.fillText(l, cx, y+idx*lh); });
+  return lines.length;
+}
+$("btn-share-img").addEventListener("click", function(){
+  if(!lastResult) return;
+  var r=lastResult, s=r.scores;
+  var cv=document.createElement("canvas"); cv.width=1080; cv.height=1350;
+  var ctx=cv.getContext("2d");
+  var g=ctx.createLinearGradient(0,0,0,1350);
+  g.addColorStop(0,"#FDF6E3"); g.addColorStop(1,"#F5E0B8");
+  ctx.fillStyle=g; ctx.fillRect(0,0,1080,1350);
+  ctx.fillStyle="rgba(192,122,26,.10)"; ctx.beginPath(); ctx.arc(940,140,250,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="rgba(192,122,26,.08)"; ctx.beginPath(); ctx.arc(110,1200,270,0,Math.PI*2); ctx.fill();
+  var FONT='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif';
+  ctx.textAlign="center"; ctx.textBaseline="alphabetic";
+  ctx.fillStyle="#A66E14"; ctx.font="700 38px "+FONT;
+  ctx.fillText("天赋测试 · 20题深度测评", 540, 148);
+  ctx.fillStyle="#8A5A0E"; ctx.font="900 250px "+FONT;
+  ctx.fillText(String(r.index), 540, 428);
+  ctx.fillStyle="#7C6B4F"; ctx.font="600 42px "+FONT;
+  ctx.fillText("天赋指数 / 100", 540, 502);
+  ctx.fillStyle="#2B2114"; ctx.font="900 96px "+FONT;
+  ctx.fillText(r.type.name, 540, 648);
+  ctx.fillStyle="#6B5636"; ctx.font="500 43px "+FONT;
+  var hookLines=wrapText(ctx, r.type.hook, 540, 726, 880, 62);
+  var barY=726+hookLines*62+36;
+  ctx.textAlign="left";
+  DIMS.forEach(function(d,idx){
+    var y=barY+idx*96;
+    ctx.fillStyle="#2B2114"; ctx.font="800 40px "+FONT;
+    ctx.fillText(d.name, 100, y);
+    ctx.textAlign="right"; ctx.fillStyle=d.color; ctx.font="900 40px "+FONT;
+    ctx.fillText(s[d.id]+" 分", 980, y);
+    ctx.textAlign="left";
+    ctx.fillStyle="rgba(43,33,20,.12)"; roundRect(ctx,100,y+18,880,30,15); ctx.fill();
+    ctx.fillStyle=d.color; roundRect(ctx,100,y+18,Math.max(30,880*s[d.id]/100),30,15); ctx.fill();
+  });
+  ctx.textAlign="center";
+  ctx.fillStyle="#A66E14"; ctx.font="800 48px "+FONT;
+  ctx.fillText("你是哪一型？快来测测", 540, 1272);
+  shareDataUrl=cv.toDataURL("image/png");
+  $("share-img").src=shareDataUrl;
+  $("share-preview").classList.remove("hidden");
+  $("btn-save-img").classList.remove("hidden");
+  $("btn-hide-img").classList.remove("hidden");
+  toast("分享图已生成，长按或点保存图片");
+});
+$("btn-save-img").addEventListener("click", function(){
+  if(!shareDataUrl) return;
+  var a=document.createElement("a"); a.href=shareDataUrl; a.download="天赋测试-"+lastResult.type.name+"-"+lastResult.index+"分.png"; document.body.appendChild(a); a.click(); document.body.removeChild(a); toast("图片已保存");
+});
+$("btn-hide-img").addEventListener("click", function(){
+  $("share-preview").classList.add("hidden"); $("btn-save-img").classList.add("hidden"); $("btn-hide-img").classList.add("hidden");
+});
+
+/* ===== 复制与下载 ===== */
+$("btn-copy-share").addEventListener("click", function(){ copyText(elResult.dataset.share||"", "结果文案已复制 ✓"); });
+$("btn-copy-xhs").addEventListener("click", function(){ if(!lastResult) return; var r=lastResult, s=r.scores;
+  var txt="标题：天赋测试｜我的天赋指数 "+r.index+" 分，我是"+r.type.name+"\n\n正文：\n花 ¥0.99 做了个天赋测试，20 道题，从创造力、逻辑力、共情力、行动力四个维度算天赋指数。\n我的成绩：创造 "+s.create+"｜逻辑 "+s.logic+"｜共情 "+s.people+"｜行动 "+s.drive+"，天赋指数 "+r.index+" 分，类型是「"+r.type.name+"」。\n"+r.type.hook+"\n报告还点出了我最弱的那一维，给了 7 天行动清单，准备照着练一周看看。\n你们是哪一型？评论区报一下👇\n\n#天赋测试 #自我探索 #找方向 #性格测试";
+  copyText(txt, "小红书文案已复制 ✓"); });
+$("btn-dl").addEventListener("click", function(){ if(!lastResult) return; var r=lastResult, s=r.scores, plan=PLANS[r.weakDim];
+  var lines=["天赋测试 —— 完整报告","================================","天赋指数："+r.index+" / 100","天赋类型："+r.type.name,"匹配度："+r.bestMatch];
+  if(r.second){ lines.push("第二倾向："+r.second.name+"（匹配度 "+r.secondMatch+"）"); }
+  lines.push("",r.type.hook,"",r.type.desc,"",r.type.behavior,"","四维得分","--------");
+  DIMS.forEach(function(d){ lines.push(d.name+"："+s[d.id]+" 分（"+d.low+" ↔ "+d.high+"）—— "+DIM_VERDICT[d.id][levelOf(s[d.id])]); });
+  lines.push("","为什么是这个结果","--------",r.evidence,"","你的优势面","--------");
+  r.type.strengths.forEach(function(x){ lines.push("· "+x); });
+  lines.push("","需留意的另一面","--------");
+  r.type.tradeoffs.forEach(function(x){ lines.push("· "+x); });
+  lines.push("","最适合发展的方向","--------",r.type.direction,"","针对最弱维度（"+dimMeta(r.weakDim).name+"）· 7 天行动清单","--------");
+  plan.items.forEach(function(it){ lines.push("· "+it); });
+  lines.push("","30 天目标","--------",plan.goal,"","—— 本报告为娱乐性质的自我探索工具，不构成职业、心理或教育方面的建议。");
+  var blob=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}); var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="天赋测试报告-"+r.type.name+"-"+r.index+"分.txt"; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); },400); toast("报告已下载"); });
+$("btn-retake").addEventListener("click", function(){ startQuiz(); });
+</script>
+</body>
+</html>
