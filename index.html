@@ -1,0 +1,740 @@
+<!doctype html>
+<!-- rebuild: no content changes -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>女性独立人格测试 · 进阶版</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root{
+        --bg:#f7f3ec; --surface:#fffdf8; --surface2:#efe7da;
+        --ink:#23201b; --ink2:#5c554a; --line:#ddd2c0;
+        --accent:#b5502a; --accent-ink:#ffffff; --accent-soft:#f6e3d8;
+        --teal:#2e6f5e; --teal-soft:#dcebe2;
+        --gold:#a97e1f; --gold-soft:#f3ead0;
+        --danger:#b3352b; --ok:#2e6f5e;
+        --shadow:0 10px 30px rgba(60,45,25,.10);
+        --radius:14px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#171512; --surface:#211e1a; --surface2:#2a2621;
+          --ink:#f0e9dd; --ink2:#b8ad9c; --line:#3d372e;
+          --accent:#e07a4e; --accent-ink:#1c130c; --accent-soft:#3d2a20;
+          --teal:#6fbfa4; --teal-soft:#22352d;
+          --gold:#d9b45c; --gold-soft:#38301c;
+          --danger:#e88a80; --ok:#6fbfa4;
+          --shadow:0 10px 30px rgba(0,0,0,.4);
+        }
+      }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+        line-height:1.65; font-size:16px;
+      }
+      .serif{ font-family:"Songti SC","STSong","Noto Serif SC",serif; }
+      main{ max-width:720px; margin:0 auto; padding:20px 18px 64px; }
+      h1,h2,h3{ line-height:1.3; margin:0; }
+      p{ margin:0; }
+      .muted{ color:var(--ink2); }
+      .small{ font-size:.86rem; }
+
+      /* ---------- hero ---------- */
+      .hero{ padding:26px 0 8px; }
+      .hero .tag{
+        display:inline-block; font-size:.8rem; letter-spacing:.14em;
+        color:var(--teal); border:1px solid var(--teal); border-radius:999px;
+        padding:3px 12px; margin-bottom:16px; font-weight:600;
+      }
+      .hero h1{ font-size:2.15rem; font-weight:800; letter-spacing:.01em; }
+      .hero h1 .hl{ color:var(--accent); }
+      .hero .sub{ margin-top:12px; font-size:1.02rem; color:var(--ink2); max-width:34em; }
+      .price-row{ display:flex; align-items:baseline; gap:12px; margin-top:20px; flex-wrap:wrap; }
+      .price{ font-size:2rem; font-weight:800; color:var(--accent); }
+      .price s{ font-size:1rem; color:var(--ink2); font-weight:400; }
+      .price-note{ font-size:.86rem; color:var(--ink2); }
+      .hero-cta{ display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; }
+      .btn{
+        appearance:none; border:0; cursor:pointer; font:inherit; font-weight:700;
+        border-radius:12px; padding:10px 22px; min-height:48px;
+        display:inline-flex; align-items:center; justify-content:center; gap:8px;
+        text-decoration:none; transition:transform .08s ease, opacity .15s;
+      }
+      .btn:active{ transform:scale(.98); }
+      .btn-primary{ background:var(--accent); color:var(--accent-ink); }
+      .btn-ghost{ background:transparent; color:var(--ink); border:1.5px solid var(--line); }
+      .btn-teal{ background:var(--teal); color:#fff; }
+      @media (prefers-color-scheme: dark){ .btn-teal{ color:#0f1a15; } }
+      .btn[disabled]{ opacity:.55; cursor:default; }
+
+      /* ---------- cards & sections ---------- */
+      section{ margin-top:38px; }
+      .sec-title{ font-size:1.28rem; font-weight:800; margin-bottom:6px; }
+      .sec-sub{ color:var(--ink2); font-size:.94rem; margin-bottom:16px; }
+      .card{
+        background:var(--surface); border:1px solid var(--line);
+        border-radius:var(--radius); padding:20px; box-shadow:var(--shadow);
+      }
+      .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+      @media (max-width:560px){ .grid2{ grid-template-columns:1fr; } }
+      .dim-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; }
+      .dim-card h3{ font-size:1.05rem; margin-bottom:4px; }
+      .dim-card .qcount{ font-size:.8rem; color:var(--accent); font-weight:700; letter-spacing:.06em; }
+      .dim-card p{ font-size:.92rem; color:var(--ink2); margin-top:6px; }
+      ul.tight{ margin:8px 0 0; padding-left:1.15em; }
+      ul.tight li{ margin:5px 0; }
+      .vs{ width:100%; border-collapse:collapse; font-size:.94rem; }
+      .vs th,.vs td{ text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+      .vs th{ font-weight:700; }
+      .vs td.c, .vs th.c{ text-align:center; width:64px; }
+      .vs tr:last-child td{ border-bottom:0; }
+      .yes{ color:var(--teal); font-weight:800; }
+      .no{ color:var(--ink2); }
+
+      .steps{ display:grid; gap:12px; }
+      .step{ display:flex; gap:14px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; }
+      .step .num{
+        flex:0 0 34px; width:34px; height:34px; border-radius:50%;
+        background:var(--accent-soft); color:var(--accent); font-weight:800;
+        display:flex; align-items:center; justify-content:center; margin-top:2px;
+      }
+      .step h3{ font-size:1rem; }
+      .step p{ font-size:.92rem; color:var(--ink2); margin-top:2px; }
+
+      /* ---------- quiz ---------- */
+      #quizSec{ display:none; }
+      #quizSec.show{ display:block; }
+      .progress-wrap{ display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+      .progress{ flex:1; height:8px; border-radius:99px; background:var(--surface2); overflow:hidden; }
+      .progress i{ display:block; height:100%; width:0; background:var(--accent); border-radius:99px; transition:width .3s ease; }
+      .progress-txt{ font-size:.86rem; color:var(--ink2); white-space:nowrap; font-variant-numeric:tabular-nums; }
+      .q-dim{ font-size:.8rem; font-weight:700; letter-spacing:.1em; color:var(--teal); margin-bottom:6px; }
+      .q-text{ font-size:1.18rem; font-weight:700; line-height:1.5; }
+      .opts{ display:grid; gap:10px; margin-top:18px; }
+      .opt{
+        text-align:left; font:inherit; cursor:pointer; width:100%;
+        background:var(--surface); color:var(--ink);
+        border:1.5px solid var(--line); border-radius:12px; padding:13px 16px; min-height:52px;
+        display:flex; gap:12px; align-items:flex-start; line-height:1.5;
+      }
+      .opt .k{
+        flex:0 0 26px; width:26px; height:26px; border-radius:50%;
+        border:1.5px solid var(--line); display:flex; align-items:center; justify-content:center;
+        font-size:.82rem; font-weight:700; margin-top:1px;
+      }
+      .opt:hover{ border-color:var(--accent); }
+      .opt.sel{ border-color:var(--accent); background:var(--accent-soft); }
+      .opt.sel .k{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+      .quiz-nav{ display:flex; justify-content:space-between; gap:10px; margin-top:18px; }
+      .sample-note{ font-size:.85rem; color:var(--ink2); margin-top:10px; }
+
+      /* ---------- result ---------- */
+      #resultSec{ display:none; }
+      #resultSec.show{ display:block; }
+      .score-head{ text-align:center; padding:8px 0 4px; }
+      .ring-wrap{ position:relative; width:168px; height:168px; margin:10px auto 4px; }
+      .ring-wrap svg{ transform:rotate(-90deg); }
+      .ring-bg{ stroke:var(--surface2); }
+      .ring-fg{ stroke:var(--accent); transition:stroke-dashoffset 1s ease; }
+      .ring-num{
+        position:absolute; inset:0; display:flex; flex-direction:column;
+        align-items:center; justify-content:center;
+      }
+      .ring-num b{ font-size:2.6rem; line-height:1; }
+      .ring-num span{ font-size:.8rem; color:var(--ink2); margin-top:4px; letter-spacing:.15em; }
+      .type-name{ font-size:1.55rem; font-weight:800; text-align:center; margin-top:8px; }
+      .type-tagline{ text-align:center; color:var(--ink2); margin-top:4px; }
+      .bar-row{ margin-top:14px; }
+      .bar-row .bar-top{ display:flex; justify-content:space-between; font-size:.94rem; margin-bottom:5px; }
+      .bar-row .bar-top b{ font-variant-numeric:tabular-nums; }
+      .bar{ height:10px; border-radius:99px; background:var(--surface2); overflow:hidden; }
+      .bar i{ display:block; height:100%; border-radius:99px; width:0; transition:width .8s ease; }
+      .bar.eco i{ background:var(--accent); }
+      .bar.mind i{ background:var(--teal); }
+      .bar.social i{ background:var(--gold); }
+      .dim-verdict{ font-size:.9rem; color:var(--ink2); margin-top:5px; }
+      .result-block{ margin-top:16px; }
+      .result-block h3{ font-size:1.02rem; margin-bottom:6px; }
+      .result-block p, .result-block li{ font-size:.95rem; }
+      .actions-row{ display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
+      .actions-row .btn{ flex:1 1 150px; }
+      .toast{
+        position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px);
+        background:var(--ink); color:var(--bg); padding:10px 20px; border-radius:99px;
+        font-size:.92rem; opacity:0; pointer-events:none; transition:all .25s ease; z-index:50;
+        max-width:88vw; text-align:center;
+      }
+      .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+      footer{ margin-top:48px; padding-top:18px; border-top:1px solid var(--line); color:var(--ink2); font-size:.84rem; }
+      .hidden{ display:none !important; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- ================= HERO ================= -->
+      <div class="hero">
+        <span class="tag">进阶版 · 深度测评</span>
+        <h1 class="serif">女性独立人格测试<br /><span class="hl">你的独立，值多少分？</span></h1>
+        <p class="sub">免费版测的是搞钱人格，进阶版往深一层：20 道题，从<strong>经济、精神、社交</strong>三个维度算出你的独立指数，看清你最强的那一面，和最容易被拿捏的那一面。</p>
+        <div class="price-row">
+          <span class="price">¥4.9</span>
+          <span class="price-note">一次付费，下单后点开链接直接答题</span>
+        </div>
+        <div class="hero-cta">
+          <button class="btn btn-primary" id="heroStartBtn" type="button">开始答题</button>
+        </div>
+      </div>
+
+      <!-- ================= DIMENSIONS ================= -->
+      <section>
+        <h2 class="sec-title serif">测什么：三个维度</h2>
+        <p class="sec-sub">独立不是一句口号，拆开看是三件具体的事。</p>
+        <div class="grid2">
+          <div class="dim-card">
+            <span class="qcount">7 题</span>
+            <h3>💰 经济独立</h3>
+            <p>收入、存款、消费决策——钱在自己手里，心里才有底。测你离“随时能为自己兜底”还有多远。</p>
+          </div>
+          <div class="dim-card">
+            <span class="qcount">7 题</span>
+            <h3>🌿 精神独立</h3>
+            <p>独处、做决定、扛情绪——不把人生的方向盘交给别人。测你的内心是自己说了算，还是总在等一个答案。</p>
+          </div>
+          <div class="dim-card">
+            <span class="qcount">6 题</span>
+            <h3>🤝 社交独立</h3>
+            <p>边界、拒绝、关系里的姿态——亲近但不讨好，合群但不委屈。测你在关系里是站着的，还是踮着脚的。</p>
+          </div>
+          <div class="dim-card">
+            <span class="qcount">报告</span>
+            <h3>📋 你会拿到</h3>
+            <p>独立指数（0–100）、三维得分条、你的人格类型、优势与盲区、针对最弱维度的 7 天行动清单和 30 天目标，外加可下载的完整报告和可复制的小红书分享文案。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= VS FREE ================= -->
+      <section>
+        <h2 class="sec-title serif">和免费版有什么区别</h2>
+        <p class="sec-sub">免费版图个乐，进阶版给你一张能照着改的地图。</p>
+        <div class="card" style="padding:8px 14px;">
+          <table class="vs">
+            <tr><th></th><th class="c">免费版</th><th class="c">进阶版</th></tr>
+            <tr><td>题目数量</td><td class="c">10 题</td><td class="c"><strong>20 题</strong></td></tr>
+            <tr><td>测评维度</td><td class="c">单一类型</td><td class="c"><strong>三维拆解</strong></td></tr>
+            <tr><td>独立指数</td><td class="c no">—</td><td class="c yes">✓ 0–100 分</td></tr>
+            <tr><td>最弱维度诊断 + 行动清单</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+            <tr><td>可下载完整报告</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+            <tr><td>小红书分享文案</td><td class="c yes">✓</td><td class="c yes">✓ 进阶版</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= SAMPLE ================= -->
+      <section>
+        <h2 class="sec-title serif">先试一题（不计分）</h2>
+        <p class="sec-sub">感受一下进阶版的题目风格，正式版共 20 题，深度和这题一个级别。</p>
+        <div class="card">
+          <p class="q-dim">精神独立 · 预览题</p>
+          <p class="q-text">做重要决定（换工作、结束一段关系、搬去另一个城市）时，你最依赖谁的判断？</p>
+          <div class="opts" id="sampleOpts">
+            <button class="opt" type="button"><span class="k">A</span><span>先听自己的，查完资料、想清楚就拍板</span></button>
+            <button class="opt" type="button"><span class="k">B</span><span>会问两三个信任的人，但最后自己定</span></button>
+            <button class="opt" type="button"><span class="k">C</span><span>要反复问，直到有人给出明确答案才安心</span></button>
+            <button class="opt" type="button"><span class="k">D</span><span>基本听父母 / 伴侣 / 闺蜜的，他们比我懂</span></button>
+          </div>
+          <p class="sample-note" id="sampleNote">点任意一个选项，看看会发生什么 ↓</p>
+        </div>
+      </section>
+
+      <!-- ================= HOW IT WORKS ================= -->
+      <section>
+        <h2 class="sec-title serif">怎么开始</h2>
+        <p class="sec-sub">下单付款后点开链接直接答题，不用输任何码。</p>
+        <div class="steps">
+          <div class="step">
+            <span class="num">1</span>
+            <div>
+              <h3>下单付款 ¥4.9</h3>
+              <p>在小红书找到「女性独立人格测试 · 进阶版」商品，拍下付款。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="num">2</span>
+            <div>
+              <h3>查收测试链接</h3>
+              <p>付款成功后，测试链接会自动发给你，在订单页 / 消息里查看。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="num">3</span>
+            <div>
+              <h3>点开链接，直接答题</h3>
+              <p>点开链接就能开始，20 道题答完立刻出完整报告，不用再输任何码。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= START ================= -->
+      <section id="startSec">
+        <div class="card" style="text-align:center;">
+          <h2 class="serif">准备好了吗？</h2>
+          <p class="muted" style="margin-top:6px; font-size:.94rem;">20 道题，约 3 分钟。答完立刻看到你的独立指数和完整报告。</p>
+          <div class="hero-cta" style="margin-top:16px; justify-content:center;">
+            <button class="btn btn-primary" id="startBtn" type="button">开始答题</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= QUIZ ================= -->
+      <section id="quizSec">
+        <div class="progress-wrap">
+          <div class="progress"><i id="progBar"></i></div>
+          <span class="progress-txt" id="progTxt">1 / 20</span>
+        </div>
+        <div class="card">
+          <p class="q-dim" id="qDim"></p>
+          <p class="q-text" id="qText"></p>
+          <div class="opts" id="qOpts"></div>
+          <div class="quiz-nav">
+            <button class="btn btn-ghost" id="prevBtn" type="button">← 上一题</button>
+            <span class="small muted" style="align-self:center;">选完自动跳到下一题</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RESULT ================= -->
+      <section id="resultSec">
+        <div class="card">
+          <div class="score-head">
+            <p class="q-dim" style="text-align:center;">你的独立指数</p>
+            <div class="ring-wrap">
+              <svg width="168" height="168" viewBox="0 0 168 168">
+                <circle class="ring-bg" cx="84" cy="84" r="74" fill="none" stroke-width="12" />
+                <circle class="ring-fg" id="ringFg" cx="84" cy="84" r="74" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465" />
+              </svg>
+              <div class="ring-num"><b id="scoreNum">0</b><span>满分 100</span></div>
+            </div>
+            <p class="type-name serif" id="typeName"></p>
+            <p class="type-tagline" id="typeTagline"></p>
+          </div>
+
+          <div id="dimBars"></div>
+
+          <div class="result-block">
+            <h3>🌟 你的优势面</h3>
+            <p id="strengthTxt"></p>
+          </div>
+          <div class="result-block">
+            <h3>🔍 最容易被拿捏的一面</h3>
+            <p id="weakTxt"></p>
+          </div>
+          <div class="result-block">
+            <h3>🗓️ 接下来 7 天，做这几件小事</h3>
+            <ul class="tight" id="planList"></ul>
+          </div>
+          <div class="result-block">
+            <h3>🎯 30 天目标</h3>
+            <p id="goalTxt"></p>
+          </div>
+
+          <div class="actions-row">
+            <button class="btn btn-primary" id="dlBtn" type="button">下载完整报告</button>
+            <button class="btn btn-ghost" id="copyBtn" type="button">复制结果文案</button>
+            <button class="btn btn-ghost" id="copyXhsBtn" type="button">复制小红书文案</button>
+            <button class="btn btn-ghost" id="restartBtn" type="button">重新测试</button>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>本测试为娱乐性质的自我探索工具，题目与解读为原创内容，不构成心理、医疗或财务建议。独立没有标准答案，分数低不代表你不好，只代表有些地方还可以慢慢长出来。</p>
+        <p style="margin-top:8px;">下单付款后点开收到的链接即可直接答题；如链接打不开，请凭订单号在购买渠道联系店主处理。</p>
+      </footer>
+    </main>
+    <div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+var DIMS = {
+eco: { name: "经济独立", cls: "eco"},
+mind: { name: "精神独立", cls: "mind"},
+social: { name: "社交独立", cls: "social"}
+};
+
+/* 每题选项分值 1–4，4 为最独立；高分选项位置已打散 */
+var QUESTIONS = [
+/* ---------- 经济独立 ---------- */
+{ dim:"eco", q:"发工资 / 拿到一笔收入后，你通常第一件事是？", opts:[
+{t:"先存一笔或转进专门的账户，剩下的再花", s:4},
+{t:"大概留一点，其余看心情花", s:2},
+{t:"先把这个月想买的都买了再说", s:1},
+{t:"会规划：固定支出、储蓄、自由花销分开记", s:3}]},
+{ dim:"eco", q:"如果突然没了收入，你的存款能让你安心生活多久？", opts:[
+{t:"不到一个月，会很慌", s:1},
+{t:"半年以上，心里有底", s:4},
+{t:"一到三个月，紧一紧能过", s:2},
+{t:"三到六个月，够我找下家", s:3}]},
+{ dim:"eco", q:"特别想买一件明显超出预算的东西时，你会？", opts:[
+{t:"分期 / 借钱也要马上拿下", s:1},
+{t:"先放购物车冷静几天，还想买再说", s:3},
+{t:"等打折或等自己存够这笔钱", s:4},
+{t:"看当月花销，超支了就下个月补回来", s:2}]},
+{ dim:"eco", q:"你对自己每个月的收入、支出和存款，心里有数吗？", opts:[
+{t:"完全没数，钱总是不知不觉就没了", s:1},
+{t:"记账或定期盘点，大头小头都清楚", s:4},
+{t:"大额支出清楚，小钱不计较", s:3},
+{t:"知道个大概，偶尔会超支", s:2}]},
+{ dim:"eco", q:"遇到一笔躲不掉的意外支出（手机摔坏、宠物看病），你会？", opts:[
+{t:"找父母 / 伴侣 / 朋友周转一下", s:1},
+{t:"用自己的应急存款搞定", s:4},
+{t:"刷信用卡或花呗，先过了这关再说", s:2},
+{t:"从这个月的生活费里硬挤", s:3}]},
+{ dim:"eco", q:"关于你的赚钱能力，目前最贴近的状态是？", opts:[
+{t:"有一份稳定收入，还在想办法增加第二份", s:3},
+{t:"主要靠家里 / 伴侣支持，自己收入很少或没有", s:1},
+{t:"收入能覆盖自己全部开销，还能存下钱", s:4},
+{t:"收入刚够自己花，存不下什么", s:2}]},
+{ dim:"eco", q:"你有没有在为未来存钱或投资自己（课程、技能、健康）？", opts:[
+{t:"没有，月月光，未来太远先过好现在", s:1},
+{t:"想过但没开始，总觉得钱不够", s:2},
+{t:"偶尔会，看到合适的课程就报", s:3},
+{t:"有固定安排：每月雷打不动留出一笔给未来和成长", s:4}]},
+/* ---------- 精神独立 ---------- */
+{ dim:"mind", q:"做重要决定（换工作、结束一段关系、搬去另一个城市）时，你最依赖谁的判断？", opts:[
+{t:"基本听父母 / 伴侣 / 闺蜜的，他们比我懂", s:1},
+{t:"先听自己的，查完资料、想清楚就拍板", s:4},
+{t:"要反复问，直到有人给出明确答案才安心", s:2},
+{t:"会问两三个信任的人，但最后自己定", s:3}]},
+{ dim:"mind", q:"一个人待一整天、没人找你聊天时，你的感觉是？", opts:[
+{t:"很享受，正好做自己的事", s:4},
+{t:"有点空，会不停刷手机看有没有消息", s:2},
+{t:"难受，觉得自己是不是被忘了", s:1},
+{t:"还行，但会主动找点事或找人聊聊", s:3}]},
+{ dim:"mind", q:"被人当面否定或批评时，你的第一反应通常是？", opts:[
+{t:"先想想对方说得有没有道理，有道理就改", s:4},
+{t:"表面没事，心里能难受好几天", s:2},
+{t:"立刻自我怀疑，觉得自己是不是真的很差", s:1},
+{t:"有点不服，但也会复盘一下", s:3}]},
+{ dim:"mind", q:"情绪跌到谷底的那几天，你一般怎么度过？", opts:[
+{t:"必须有人陪着、听我倾诉，不然撑不住", s:1},
+{t:"先自己消化（睡一觉、写下来、出去走走），缓不过来再找人", s:4},
+{t:"找最亲近的人聊聊，聊完就好多了", s:3},
+{t:"硬扛，谁也不说，但状态会持续很久", s:2}]},
+{ dim:"mind", q:"对于一个人吃饭、旅行、看电影，你的态度是？", opts:[
+{t:"经常这么干，自由自在", s:4},
+{t:"能接受，但还是更喜欢有人一起", s:3},
+{t:"会觉得尴尬，怕别人觉得我没朋友", s:1},
+{t:"偶尔可以，但会全程戴耳机刷手机壮胆", s:2}]},
+{ dim:"mind", q:"你清楚自己想要什么样的生活吗？", opts:[
+{t:"没想过，走一步看一步，别人怎么过我怎么过", s:1},
+{t:"有大概方向，但细节还模糊", s:3},
+{t:"很清楚，而且在一步步往那个方向走", s:4},
+{t:"想过，但一忙起来就忘了", s:2}]},
+{ dim:"mind", q:"你很想做的事，亲近的人却不赞成时，你会？", opts:[
+{t:"沟通归沟通，想清楚了还是会去做", s:4},
+{t:"直接放弃，免得闹得不愉快", s:1},
+{t:"偷偷做，不让他们知道", s:2},
+{t:"会被动摇，反复纠结很久才决定", s:3}]},
+/* ---------- 社交独立 ---------- */
+{ dim:"social", q:"朋友临时放你鸽子，原定的约会取消了，你会？", opts:[
+{t:"很失落，一整天的心情都毁了", s:1},
+{t:"有点扫兴，但很快给自己安排别的事", s:4},
+{t:"忍不住反复想：她是不是不想跟我玩了", s:2},
+{t:"理解，谁都有急事，改天再约", s:3}]},
+{ dim:"social", q:"在一段关系里，对方总是隔很久才回消息，你会？", opts:[
+{t:"忍不住连发好几条，或者胡思乱想一整天", s:1},
+{t:"该干嘛干嘛，他回不回不影响我的节奏", s:4},
+{t:"会失落，但告诉自己别太在意", s:3},
+{t:"直接减少联系，用冷淡回敬冷淡", s:2}]},
+{ dim:"social", q:"收到一个你根本不想去的聚会邀请，你通常会？", opts:[
+{t:"硬着头皮去，怕拒绝了关系就淡了", s:1},
+{t:"找个借口推掉，但会内疚半天", s:2},
+{t:"干脆地拒绝：这次就不去啦，你们玩得开心", s:4},
+{t:"看是谁组的局，重要的人就去", s:3}]},
+{ dim:"social", q:"在群体里，你会为了合群而隐藏自己的真实想法吗？", opts:[
+{t:"经常，大家说什么我就附和什么", s:1},
+{t:"偶尔，看场合，不想当出头鸟", s:2},
+{t:"基本不会，不同意就温和地表达不同意", s:4},
+{t:"心里不同意，但一般选择沉默", s:3}]},
+{ dim:"social", q:"有人对你做了让你不舒服的事（过分的玩笑、越界的打听），你会？", opts:[
+{t:"当场或事后平静地告诉对方：这样我不舒服", s:4},
+{t:"笑笑就过去了，回家越想越气", s:2},
+{t:"忍着，怕一说就把关系搞僵", s:1},
+{t:"会冷处理，慢慢疏远这个人", s:3}]},
+{ dim:"social", q:"发朋友圈 / 动态之前，你会在意点赞和评论吗？", opts:[
+{t:"发完反复刷新，没人点赞就想删掉", s:1},
+{t:"想发就发，发完该干嘛干嘛", s:4},
+{t:"会有点在意，但不会为此改内容", s:3},
+{t:"会精心挑时间、修文案，就为了数据好看点", s:2}]}
+];
+
+var TYPES = [
+{ min:85, name:"自立绽放型", tagline:"三个维度都立得住，你已经在过自己说了算的生活了。",
+strength:"你的底气是成体系的：钱能兜底、心能自洽、关系里有分寸。这种状态最难得的不是强，而是稳——遇到变故不容易被击穿。"},
+{ min:70, name:"稳步自立型", tagline:"大方向已经独立了，只剩一两个小地方还在漏风。",
+strength:"你已经具备独立生活的主体框架：能赚钱、能做决定、能处理大多数关系。剩下的差距往往藏在某个具体场景里，补上它，你会明显更松弛。"},
+{ min:55, name:"破茧成长型", tagline:"独立的意识已经醒了，习惯还在追赶意识。",
+strength:"你心里很清楚自己想成为什么样的人，也已经在一些方面做到了。卡住你的不是认知，而是某些从小养成的依赖惯性——惯性是可以靠小行动一点点改的。"},
+{ min:40, name:"觉醒起步型", tagline:"你已经开始不舒服了——这恰恰是改变的起点。",
+strength:"能点开这个测试、认真答完 20 道题，本身就说明你不想再糊里糊涂地依赖下去。你的优势是诚实：看清了差距，剩下的就是从最小的那一步开始。"},
+{ min:0, name:"依恋探索型", tagline:"现在的你更习惯靠着什么过日子，这没什么可羞耻的。",
+strength:"依赖感强的人，往往共情力也强、很会维系关系——这是你的天赋底色。你缺的不是能力，而是一个「先靠自己试试」的安全练习场。从报告里最小的那条行动开始就好。"}
+];
+
+var DIM_VERDICT = {
+eco: { high:"钱这块你立得很稳，这是你所有底气里最硬的一块。",
+mid:"经济上能自理，但兜底能力还薄，一次意外就可能打乱节奏。",
+low:"钱是最容易让你被动的一块：收入、存款或消费里，至少有一项在替别人（或冲动）做主。"},
+mind: { high:"你的内心是自己当家的，决定和情绪都不用等别人批准。",
+mid:"大多数时候能自己拿主意，但遇到大事或差评，还是容易被别人的态度带走。",
+low:"精神上你还在「等一个答案」：等认可、等陪伴、等别人替你决定，这会让你在关键时刻慢半拍。"},
+social: { high:"你在关系里是站着的：亲近但不讨好，合群但不委屈。",
+mid:"边界感有了，但执行时还不够干脆，偶尔会为关系委屈自己。",
+low:"关系是你最容易内耗的地方：怕拒绝、怕冷场、怕被讨厌，常常让你把别人的感受排在自己前面。"}
+};
+
+var PLANS = {
+eco: { items:[
+"今天：打开手机银行，把现在的总存款数字记在备忘录里——先有数，才有底。",
+"第 2 天：翻一下最近一个月的账单，圈出 3 笔「其实可以不花」的钱。",
+"第 3 天：给自己开一个单独的「兜底账户」（哪怕是零钱通里的一个分类），转入第一笔钱，50 元也行。",
+"第 4 天：列出你所有固定支出（房租、话费、会员……），看看有没有在自动续费的「僵尸会员」。",
+"第 5 天：想买的东西先放购物车 48 小时，两天后还想买再下单。",
+"第 6 天：花 20 分钟想一想：除了主业，我还能靠什么技能赚到第一笔小钱？写下来，不用马上做。",
+"第 7 天：定一个小目标——比如 3 个月存下相当于一个月生活费的钱，贴在看得见的地方。"],
+goal:"30 天内建起你的第一层安全垫：哪怕只是存下半个月生活费，并搞清楚自己每个月的钱到底去了哪。数字一旦清楚，焦虑会先降一半。"},
+mind: { items:[
+"今天：留 30 分钟完全独处，不刷手机，散步、发呆、写字都行，练习和自己待着。",
+"第 2 天：自己定一件小事（吃什么、去哪玩），不征求任何人意见，定了就执行。",
+"第 3 天：写下最近一个让你纠结的决定，只写「我自己真正想要的是什么」，不写别人会怎么想。",
+"第 4 天：一个人去吃一顿你想吃的饭，不戴耳机，不赶时间。",
+"第 5 天：回想一次被否定的经历，写下：对方说的有几分道理？剩下的几分，是他的标准，不是我的。",
+"第 6 天：情绪不好时，先试试自己消化 1 小时（洗澡、运动、睡觉），再决定要不要找人聊。",
+"第 7 天：写一句话版本的「我想过的生活」，放在手机锁屏上。"],
+goal:"30 天内完成一次「全程自己拍板」的中等决定（一次旅行、一门课程、一个形象改变都行）：从查资料到执行，不等任何人批准。"},
+social: { items:[
+"今天：对一个小请求练习一次温和拒绝：「这次我就不参加啦，你们玩得开心。」说完不解释太多。",
+"第 2 天：发一条你想发的动态，发完 2 小时内不点开看点赞。",
+"第 3 天：有人让你不舒服时，试着当场说一句「这个玩笑我有点介意哦」，语气轻松，立场清楚。",
+"第 4 天：朋友放鸽子或回消息慢时，先给自己安排一件开心的事，再回她。",
+"第 5 天：在群聊里表达一次真实的不同意见，温和但完整地说完。",
+"第 6 天：主动约你想见的人，而不是等别人来约你——主动权也是独立的一部分。",
+"第 7 天：复盘这一周：哪次你为了合群委屈了自己？下次可以怎么说，写下来备用。"],
+goal:"30 天内守住三次边界：一次拒绝、一次表达不同意、一次说出不舒服。边界不是竖墙，是告诉别人「我在这里」，说得多了，内耗自然就少了。"}
+};
+
+/* =============== 工具 =============== */
+var $ = function(id){ return document.getElementById(id);};
+var toastTimer = null;
+function toast(txt){
+var t = $("toast"); t.textContent = txt; t.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ t.classList.remove("show");}, 2400);
+}
+function copyText(txt, okMsg){
+function done(){ toast(okMsg);}
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(txt).then(done, function(){ fallback();});
+} else { fallback();}
+function fallback(){
+var ta = document.createElement("textarea");
+ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+try { document.execCommand("copy"); done();}
+catch(e){ toast("复制失败，请长按手动复制");}
+document.body.removeChild(ta);
+}
+}
+/* =============== 开始答题 =============== */
+$("heroStartBtn").addEventListener("click", function(){ startQuiz();});
+$("startBtn").addEventListener("click", function(){ startQuiz();});
+
+/* =============== 预览题 =============== */
+var sampleOpts = $("sampleOpts").querySelectorAll(".opt");
+Array.prototype.forEach.call(sampleOpts, function(btn){
+btn.addEventListener("click", function(){
+Array.prototype.forEach.call(sampleOpts, function(b){ b.classList.remove("sel");});
+btn.classList.add("sel");
+$("sampleNote").textContent = "正式版里，每道题的选择都会计入三个维度的得分，最后算出你的独立指数。准备好了就开始答题吧 ↓";
+});
+});
+
+/* =============== 答题 =============== */
+var cur = 0, answers = new Array(QUESTIONS.length).fill(null);
+function startQuiz(){
+cur = 0; answers = new Array(QUESTIONS.length).fill(null);
+$("resultSec").classList.remove("show");
+$("quizSec").classList.add("show");
+renderQ();
+setTimeout(function(){ $("quizSec").scrollIntoView({behavior:"smooth"});}, 60);
+}
+function renderQ(){
+var item = QUESTIONS[cur];
+$("qDim").textContent = DIMS[item.dim].name + " · 第 " + (cur + 1) + " 题";
+$("qText").textContent = item.q;
+$("progTxt").textContent = (cur + 1) + " / " + QUESTIONS.length;
+$("progBar").style.width = ((cur) / QUESTIONS.length * 100) + "%";
+$("prevBtn").style.visibility = cur === 0? "hidden": "visible";
+var box = $("qOpts"); box.innerHTML = "";
+var keys = ["A","B","C","D"];
+item.opts.forEach(function(opt, i){
+var b = document.createElement("button");
+b.type = "button"; b.className = "opt" + (answers[cur] === i? " sel": "");
+var k = document.createElement("span"); k.className = "k"; k.textContent = keys[i];
+var t = document.createElement("span"); t.textContent = opt.t;
+b.appendChild(k); b.appendChild(t);
+b.addEventListener("click", function(){
+answers[cur] = i;
+renderSel();
+setTimeout(nextQ, 220);
+});
+box.appendChild(b);
+});
+}
+function renderSel(){
+var kids = $("qOpts").children;
+for (var i = 0; i < kids.length; i++){
+kids[i].classList.toggle("sel", answers[cur] === i);
+}
+}
+function nextQ(){
+if (cur < QUESTIONS.length - 1){ cur++; renderQ();}
+else { showResult();}
+}
+$("prevBtn").addEventListener("click", function(){
+if (cur > 0){ cur--; renderQ();}
+});
+
+/* =============== 结果 =============== */
+var lastResult = null;
+function dimScore(dim){
+var sum = 0, n = 0;
+QUESTIONS.forEach(function(q, i){
+if (q.dim === dim && answers[i]!== null){ sum += q.opts[answers[i]].s; n++;}
+});
+return n? Math.round(sum / (n * 4) * 100): 0;
+}
+function levelOf(v){ return v >= 70? "high": (v >= 45? "mid": "low");}
+function showResult(){
+$("progBar").style.width = "100%";
+var eco = dimScore("eco"), mind = dimScore("mind"), social = dimScore("social");
+var total = Math.round((eco + mind + social) / 3);
+var type = TYPES[TYPES.length - 1];
+for (var i = 0; i < TYPES.length; i++){ if (total >= TYPES[i].min){ type = TYPES[i]; break;}}
+var scores = { eco: eco, mind: mind, social: social};
+var weakDim = "eco";
+["eco","mind","social"].forEach(function(d){ if (scores[d] < scores[weakDim]) weakDim = d;});
+var strongDim = "eco";
+["eco","mind","social"].forEach(function(d){ if (scores[d] > scores[strongDim]) strongDim = d;});
+lastResult = { total: total, eco: eco, mind: mind, social: social, type: type, weakDim: weakDim, strongDim: strongDim};
+
+$("quizSec").classList.remove("show");
+$("resultSec").classList.add("show");
+$("typeName").textContent = type.name;
+$("typeTagline").textContent = type.tagline;
+$("strengthTxt").textContent = type.strength + " 其中你相对最突出的是「" + DIMS[strongDim].name + "」（" + scores[strongDim] + " 分）： " + DIM_VERDICT[strongDim][levelOf(scores[strongDim])];
+$("weakTxt").textContent = "相对最弱的是「" + DIMS[weakDim].name + "」（" + scores[weakDim] + " 分）。" + DIM_VERDICT[weakDim][levelOf(scores[weakDim])] + " 下面的行动清单就是专门为这一块准备的。";
+var plan = PLANS[weakDim];
+var ul = $("planList"); ul.innerHTML = "";
+plan.items.forEach(function(it){
+var li = document.createElement("li"); li.textContent = it; ul.appendChild(li);
+});
+$("goalTxt").textContent = plan.goal;
+
+var bars = $("dimBars"); bars.innerHTML = "";
+["eco","mind","social"].forEach(function(d){
+var row = document.createElement("div"); row.className = "bar-row";
+row.innerHTML = '<div class="bar-top"><span>' + DIMS[d].name + '</span><b>' + scores[d] + ' 分</b></div>' +
+'<div class="bar ' + DIMS[d].cls + '"><i data-w="' + scores[d] + '"></i></div>' +
+'<p class="dim-verdict">' + DIM_VERDICT[d][levelOf(scores[d])] + '</p>';
+bars.appendChild(row);
+});
+
+$("resultSec").scrollIntoView({behavior:"smooth"});
+/* 动画：分数滚动 + 圆环 + 条 */
+var ring = $("ringFg"), C = 465;
+requestAnimationFrame(function(){
+ring.style.strokeDashoffset = String(C - C * total / 100);
+Array.prototype.forEach.call(bars.querySelectorAll(".bar i"), function(el){
+el.style.width = el.getAttribute("data-w") + "%";
+});
+});
+var start = null;
+function tick(ts){
+if (!start) start = ts;
+var p = Math.min((ts - start) / 900, 1);
+$("scoreNum").textContent = String(Math.round(total * p));
+if (p < 1) requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+}
+
+function resultText(){
+var r = lastResult; if (!r) return "";
+return "\n" +
+"我的独立指数：" + r.total + " 分 —— " + r.type.name + "\n" +
+"经济独立 " + r.eco + " 分｜精神独立 " + r.mind + " 分｜社交独立 " + r.social + " 分\n" +
+r.type.tagline;
+}
+$("copyBtn").addEventListener("click", function(){
+copyText(resultText(), "结果文案已复制，去粘贴分享吧");
+});
+$("copyXhsBtn").addEventListener("click", function(){
+var r = lastResult; if (!r) return;
+var txt = "标题：测了下我的独立指数，" + r.total + " 分，我是「" + r.type.name + "」😲\n\n" +
+"正文：\n做了进阶版的女性独立人格测试，20 道题，从经济、精神、社交三个维度打分。\n" +
+"我的成绩：经济 " + r.eco + "｜精神 " + r.mind + "｜社交 " + r.social + "，总指数 " + r.total + " 分。\n" +
+r.type.tagline + "\n" +
+"最扎心的是报告里点出的那块短板，居然全中……还给了 7 天行动清单，准备照着做一遍。\n" +
+"姐妹们你们敢测吗？评论区报一下你们的指数 👀\n\n" +
+"#独立女性 #人格测试 #自我成长 #女性成长";
+copyText(txt, "小红书文案已复制，去发笔记吧");
+});
+$("dlBtn").addEventListener("click", function(){
+var r = lastResult; if (!r) return;
+var plan = PLANS[r.weakDim];
+var lines = [
+"女性独立人格测试 · 进阶版 —— 完整报告",
+"================================",
+"独立指数：" + r.total + " / 100",
+"人格类型：" + r.type.name,
+r.type.tagline,
+"",
+"三维得分",
+"--------",
+"经济独立：" + r.eco + " 分 —— " + DIM_VERDICT.eco[levelOf(r.eco)],
+"精神独立：" + r.mind + " 分 —— " + DIM_VERDICT.mind[levelOf(r.mind)],
+"社交独立：" + r.social + " 分 —— " + DIM_VERDICT.social[levelOf(r.social)],
+"",
+"你的优势面",
+"--------",
+$("strengthTxt").textContent,
+"",
+"最容易被拿捏的一面",
+"--------",
+$("weakTxt").textContent,
+"",
+"接下来 7 天行动清单（针对「" + DIMS[r.weakDim].name + "」）",
+"--------"
+];
+plan.items.forEach(function(it){ lines.push("· " + it);});
+lines.push("", "30 天目标", "--------", plan.goal, "", "—— 本报告为娱乐性质的自我探索工具，不构成心理、医疗或财务建议。");
+var blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8"});
+var a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = "独立人格测试报告-" + r.total + "分.txt";
+document.body.appendChild(a); a.click();
+setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a);}, 400);
+toast("报告已下载");
+});
+$("restartBtn").addEventListener("click", function(){ startQuiz();});
+</script>
+</body>
+</html>
