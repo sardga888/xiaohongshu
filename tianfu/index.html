@@ -117,7 +117,7 @@ ul.tight{margin:6px 0 0;padding-left:1.2em}ul.tight li{margin:6px 0;font-size:15
 <h1>天赋测试，你的天赋是哪一种？</h1>
 <p class="lead">20 道题，从<strong>创造力、逻辑力、共情力、行动力</strong>四个维度算出你的天赋指数，匹配 6 种天赋类型——发现你最自然、最省力的优势。</p>
 <div class="meta"><span>⏱ 约 7 分钟</span><span>📋 20 道题 · 四维拆解</span><span>🎯 天赋指数 0–100</span><span>📥 含可下载报告</span><span>🖼 可生成分享图</span></div>
-<div class="price-row"><span class="price">¥0.99</span><span class="price-note">一次付费，小红书下单后点开链接直接答题、直接看完整报告</span></div>
+<div class="price-row"><span class="price">¥0.78</span><span class="price-note">一次付费，小红书下单后点开链接直接答题、直接看完整报告</span></div>
 <div class="btn-row">
 <button class="btn btn-primary full" id="heroStartBtn" type="button">开始答题 →</button>
 </div>
@@ -168,7 +168,7 @@ ul.tight{margin:6px 0 0;padding-left:1.2em}ul.tight li{margin:6px 0;font-size:15
 <section>
 <h2 class="sec-title">怎么开始</h2>
 <div class="steps">
-<div class="step"><span class="num">1</span><div><h3>在小红书下单 ¥0.99</h3><p>在小红书商品页下单付款，支持微信、支付宝付款。</p></div></div>
+<div class="step"><span class="num">1</span><div><h3>在小红书下单 ¥0.78</h3><p>在小红书商品页下单付款，支持微信、支付宝付款。</p></div></div>
 <div class="step"><span class="num">2</span><div><h3>查收自动发货的测试链接</h3><p>付款成功后，系统会自动私信把测试链接发给你，不用等人工。</p></div></div>
 <div class="step"><span class="num">3</span><div><h3>点开链接，直接答题</h3><p>点开链接就能直接答题，20 道题答完立刻出完整报告，不用再输任何码。</p></div></div>
 </div>
@@ -176,7 +176,7 @@ ul.tight{margin:6px 0 0;padding-left:1.2em}ul.tight li{margin:6px 0;font-size:15
 
 <section id="startSec">
 <div class="card">
-<h2 style="margin:0;font-weight:900">开始天赋测试 · ¥0.99</h2>
+<h2 style="margin:0;font-weight:900">开始天赋测试 · ¥0.78</h2>
 <p style="color:var(--muted);font-size:14px;margin:6px 0 0">小红书下单付款后点开链接直接答题：20 道题，约 7 分钟，答完立刻看完整报告。</p>
 <div class="btn-row"><button class="btn btn-primary full" id="startBtn" type="button">开始答题 →</button></div>
 </div>
@@ -662,7 +662,7 @@ $("btn-hide-img").addEventListener("click", function(){
 /* ===== 复制与下载 ===== */
 $("btn-copy-share").addEventListener("click", function(){ copyText(elResult.dataset.share||"", "结果文案已复制 ✓"); });
 $("btn-copy-xhs").addEventListener("click", function(){ if(!lastResult) return; var r=lastResult, s=r.scores;
-  var txt="标题：天赋测试｜我的天赋指数 "+r.index+" 分，我是"+r.type.name+"\n\n正文：\n花 ¥0.99 做了个天赋测试，20 道题，从创造力、逻辑力、共情力、行动力四个维度算天赋指数。\n我的成绩：创造 "+s.create+"｜逻辑 "+s.logic+"｜共情 "+s.people+"｜行动 "+s.drive+"，天赋指数 "+r.index+" 分，类型是「"+r.type.name+"」。\n"+r.type.hook+"\n报告还点出了我最弱的那一维，给了 7 天行动清单，准备照着练一周看看。\n你们是哪一型？评论区报一下👇\n\n#天赋测试 #自我探索 #找方向 #性格测试";
+  var txt="标题：天赋测试｜我的天赋指数 "+r.index+" 分，我是"+r.type.name+"\n\n正文：\n花 ¥0.78 做了个天赋测试，20 道题，从创造力、逻辑力、共情力、行动力四个维度算天赋指数。\n我的成绩：创造 "+s.create+"｜逻辑 "+s.logic+"｜共情 "+s.people+"｜行动 "+s.drive+"，天赋指数 "+r.index+" 分，类型是「"+r.type.name+"」。\n"+r.type.hook+"\n报告还点出了我最弱的那一维，给了 7 天行动清单，准备照着练一周看看。\n你们是哪一型？评论区报一下👇\n\n#天赋测试 #自我探索 #找方向 #性格测试";
   copyText(txt, "小红书文案已复制 ✓"); });
 $("btn-dl").addEventListener("click", function(){ if(!lastResult) return; var r=lastResult, s=r.scores, plan=PLANS[r.weakDim];
   var lines=["天赋测试 —— 完整报告","================================","天赋指数："+r.index+" / 100","天赋类型："+r.type.name,"匹配度："+r.bestMatch];
